@@ -1,0 +1,4822 @@
+{
+  "id": "e3f2b845-8f2c-4b5a-9caf-eac1029d3e7e",
+  "revision": 0,
+  "last_node_id": 289,
+  "last_link_id": 516,
+  "nodes": [
+    {
+      "id": 125,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        163.98969209382884,
+        5345.018175734878
+      ],
+      "size": [
+        230,
+        140
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 253
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 254
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 298
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 256
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 271
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            502
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      }
+    },
+    {
+      "id": 126,
+      "type": "BasicGuider",
+      "pos": [
+        -246.01030790617114,
+        5315.018175734878
+      ],
+      "size": [
+        360,
+        60
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 370
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 270
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            254
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      }
+    },
+    {
+      "id": 130,
+      "type": "CreateVideo",
+      "pos": [
+        963.6939124866773,
+        5578.070703438031
+      ],
+      "size": [
+        270,
+        174
+      ],
+      "flags": {},
+      "order": 71,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 258
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 259
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            417
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        24,
+        8,
+        "sRGB",
+        "none",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": 8,
+        "color_space": "sRGB",
+        "chroma_subsampling": "none",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 131,
+      "type": "ComfyMathExpression",
+      "pos": [
+        -1363.3652080922313,
+        6172.246722962798
+      ],
+      "size": [
+        225,
+        116
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 261
+        },
+        {
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            275
+          ]
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+      ],
+      "widgets_values_named": {
+        "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+      }
+    },
+    {
+      "id": 128,
+      "type": "CLIPLoader",
+      "pos": [
+        -1505.6742917632782,
+        5295.354191877771
+      ],
+      "size": [
+        640,
+        120
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            272
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+            "directory": "text_encoders"
+          }
+        ],
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 119,
+      "type": "VAELoader",
+      "pos": [
+        -1507.419231990167,
+        5477.099132104657
+      ],
+      "size": [
+        640,
+        70
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            251,
+            273
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "minimax_h3_video_vae_fp16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors",
+            "directory": "vae"
+          }
+        ],
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    {
+      "id": 120,
+      "type": "VAELoader",
+      "pos": [
+        -1516.14393312461,
+        5622.803594146653
+      ],
+      "size": [
+        650,
+        70
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            250,
+            274
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "minimax_h3_audio_vae_fp32.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
+            "directory": "vae"
+          }
+        ],
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    {
+      "id": 116,
+      "type": "MarkdownNote",
+      "pos": [
+        -322.86681780540545,
+        6477.401246863211
+      ],
+      "size": [
+        450,
+        889.6875
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note: MiniMax H3",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "## MiniMax H3\n\n[MiniMax H3](https://www.minimax.io/blog/minimax-h3) is MiniMax's general-purpose, omni-modal generation model. It jointly understands text, image, video, and audio, and generates video with **native stereo audio**: voice, sound effects, and music are modeled jointly in a single forward pass, not layered on afterward. Output is up to 2K resolution, 24fps, and up to about 15 seconds.\n\n## ComfyUI links\n- [ComfyUI#15224](https://github.com/Comfy-Org/ComfyUI/pull/15224)\n- [🤗 Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)\n\n## About this workflow\n\nThis template runs the **reference-to-video (ref2va)** task using the `MiniMaxH3ReferenceToVideo` node. It takes any mix of reference images, videos, and standalone audio, and weaves them into the generation to lock in a character's identity, a style, a motion, a camera move, or a voice.\n\n**Key inputs**\n\n- **ref_images / ref_videos / ref_video_audios / ref_audios**: up to 9 reference images, 3 reference videos (each may carry its own paired soundtrack), and 3 standalone reference audio clips\n- **prompt**: reference the inputs by tag, in the exact order they were connected, for example `<Picture 1>`, `<Video 1>`, `<Audio 1>`, then describe the target scene, motion, and audio\n- **ref_image_size**: `match` scales references down to the generation's resolution (faster); `max` keeps up to a 2048px short edge for stronger identity fidelity, at the cost of speed since reference tokens ride along every sampling step\n- **width / height**: set via Resolution Selector.\n- **duration (seconds)**: converted to a valid frame `length` by the Math Expression node\n\n**Sampling and decode**\n\n- Sampler: `res_multistep`. `beta` or `normal` scheduler tends to outperform `simple` for reference-heavy prompts like this one\n- The sampler's joint audio+video `LATENT` output feeds directly into both `VAEDecode` (video, `minimax_h3_video_vae_fp16`) and `VAEDecodeAudio` (audio, `minimax_h3_audio_vae_fp32`); each decode node automatically pulls its own half out of the packed latent. `CreateVideo` then muxes the two into a single MP4 with synced sound\n- The diffusion model here is `minimax_h3_ref2va_pruned_int8_convrot.safetensors`, a different set of weights from the `fl2va` model used by the t2v/i2v templates\n\nRef2va's output is very sensitive to prompt wording; matching the reference tags precisely and being explicit about which reference drives which part of the shot tends to work best."
+      ],
+      "widgets_values_named": {
+        "text": "## MiniMax H3\n\n[MiniMax H3](https://www.minimax.io/blog/minimax-h3) is MiniMax's general-purpose, omni-modal generation model. It jointly understands text, image, video, and audio, and generates video with **native stereo audio**: voice, sound effects, and music are modeled jointly in a single forward pass, not layered on afterward. Output is up to 2K resolution, 24fps, and up to about 15 seconds.\n\n## ComfyUI links\n- [ComfyUI#15224](https://github.com/Comfy-Org/ComfyUI/pull/15224)\n- [🤗 Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)\n\n## About this workflow\n\nThis template runs the **reference-to-video (ref2va)** task using the `MiniMaxH3ReferenceToVideo` node. It takes any mix of reference images, videos, and standalone audio, and weaves them into the generation to lock in a character's identity, a style, a motion, a camera move, or a voice.\n\n**Key inputs**\n\n- **ref_images / ref_videos / ref_video_audios / ref_audios**: up to 9 reference images, 3 reference videos (each may carry its own paired soundtrack), and 3 standalone reference audio clips\n- **prompt**: reference the inputs by tag, in the exact order they were connected, for example `<Picture 1>`, `<Video 1>`, `<Audio 1>`, then describe the target scene, motion, and audio\n- **ref_image_size**: `match` scales references down to the generation's resolution (faster); `max` keeps up to a 2048px short edge for stronger identity fidelity, at the cost of speed since reference tokens ride along every sampling step\n- **width / height**: set via Resolution Selector.\n- **duration (seconds)**: converted to a valid frame `length` by the Math Expression node\n\n**Sampling and decode**\n\n- Sampler: `res_multistep`. `beta` or `normal` scheduler tends to outperform `simple` for reference-heavy prompts like this one\n- The sampler's joint audio+video `LATENT` output feeds directly into both `VAEDecode` (video, `minimax_h3_video_vae_fp16`) and `VAEDecodeAudio` (audio, `minimax_h3_audio_vae_fp32`); each decode node automatically pulls its own half out of the packed latent. `CreateVideo` then muxes the two into a single MP4 with synced sound\n- The diffusion model here is `minimax_h3_ref2va_pruned_int8_convrot.safetensors`, a different set of weights from the `fl2va` model used by the t2v/i2v templates\n\nRef2va's output is very sensitive to prompt wording; matching the reference tags precisely and being explicit about which reference drives which part of the shot tends to work best."
+      },
+      "color": "#38291f",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 117,
+      "type": "MarkdownNote",
+      "pos": [
+        -130.46509582517433,
+        6469.704949180856
+      ],
+      "size": [
+        440,
+        740
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note: Model Links",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "## Model Links\n[🤗 Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)\n\n**vae**\n\n- [minimax_h3_video_vae_fp16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors)\n- [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors)\n\n**diffusion_models**\n\n- [minimax_h3_ref2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors)\n\n**text_encoders**\n\n- [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors)\n\n\n## Model Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 vae/\n│   │   ├── minimax_h3_video_vae_fp16.safetensors\n│   │   └── minimax_h3_audio_vae_fp32.safetensors\n│   ├── 📂 diffusion_models/\n│   │   └── minimax_h3_ref2va_pruned_int8_convrot.safetensors\n│   └── 📂 text_encoders/\n│       └── qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors\n```\n\n## Report Issue\n\nNote: Please update ComfyUI first ([guide](https://docs.comfy.org/installation/update_comfyui)) and prepare required models. Desktop/Cloud updates follow stable releases, so some nightly-supported models may not be available yet.\n\n- Cannot run / runtime errors: [ComfyUI/issues](https://github.com/comfyanonymous/ComfyUI/issues)\n- UI / frontend issues: [ComfyUI_frontend/issues](https://github.com/Comfy-Org/ComfyUI_frontend/issues)\n- Workflow issues: [workflow_templates/issues](https://github.com/Comfy-Org/workflow_templates/issues)\n"
+      ],
+      "widgets_values_named": {
+        "text": "## Model Links\n[🤗 Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)\n\n**vae**\n\n- [minimax_h3_video_vae_fp16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors)\n- [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors)\n\n**diffusion_models**\n\n- [minimax_h3_ref2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors)\n\n**text_encoders**\n\n- [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors)\n\n\n## Model Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   ├── 📂 vae/\n│   │   ├── minimax_h3_video_vae_fp16.safetensors\n│   │   └── minimax_h3_audio_vae_fp32.safetensors\n│   ├── 📂 diffusion_models/\n│   │   └── minimax_h3_ref2va_pruned_int8_convrot.safetensors\n│   └── 📂 text_encoders/\n│       └── qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors\n```\n\n## Report Issue\n\nNote: Please update ComfyUI first ([guide](https://docs.comfy.org/installation/update_comfyui)) and prepare required models. Desktop/Cloud updates follow stable releases, so some nightly-supported models may not be available yet.\n\n- Cannot run / runtime errors: [ComfyUI/issues](https://github.com/comfyanonymous/ComfyUI/issues)\n- UI / frontend issues: [ComfyUI_frontend/issues](https://github.com/Comfy-Org/ComfyUI_frontend/issues)\n- Workflow issues: [workflow_templates/issues](https://github.com/Comfy-Org/workflow_templates/issues)\n"
+      },
+      "color": "#38291f",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 122,
+      "type": "VAEDecode",
+      "pos": [
+        673.6589124866775,
+        5436.26670343803
+      ],
+      "size": [
+        230,
+        60
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 69,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 515
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 251
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            258
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      }
+    },
+    {
+      "id": 121,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        652.3629124866773,
+        5708.0007034380305
+      ],
+      "size": [
+        230,
+        60
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 70,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 516
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 250
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            259
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      }
+    },
+    {
+      "id": 156,
+      "type": "PathchSageAttentionKJ",
+      "pos": [
+        -1126.8554710742599,
+        5170.0714401500345
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 301
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            513,
+            514
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PathchSageAttentionKJ",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "auto",
+        false
+      ],
+      "widgets_values_named": {
+        "sage_attention": "auto",
+        "allow_compile": false
+      }
+    },
+    {
+      "id": 127,
+      "type": "UNETLoader",
+      "pos": [
+        -1488.3099689574913,
+        5024.5414478799885
+      ],
+      "size": [
+        640,
+        90
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            301,
+            501
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ],
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "MiniMax\\minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "MiniMax\\minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 129,
+      "type": "RandomNoise",
+      "pos": [
+        -246.01030790617114,
+        5175.018175734878
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            253,
+            505
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        1086118741844482,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 1086118741844482,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 140,
+      "type": "MarkdownNote",
+      "pos": [
+        89.96226625868883,
+        5807.652822693234
+      ],
+      "size": [
+        380,
+        679
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Note: Size Settings Reference",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "| megapixels | Aspect | Output (multiple=32) |\n|---|---|---|\n| 0.2 | 16:9 | 608 x 352 |\n| 0.3 | 16:9 | 736 x 416 |\n| 0.4 | 16:9 | 864 x 480 |\n| 0.5 | 16:9 | 960 x 544 |\n| 0.6 | 16:9 | 1056 x 608 |\n| 0.7 | 16:9 | 1152 x 640 |\n| 0.8 | 16:9 | 1216 x 672 |\n| 0.9 | 16:9 | 1280 x 736 |\n| 0.98 | 16:9 | 1344 x 768 |\n| 1.0 | 16:9 | 1376 x 768 |\n| 1.2 | 16:9 | 1504 x 832 |\n| 1.5 | 16:9 | 1664 x 928 |\n| 1.8 | 16:9 | 1824 x 1024 |\n| 2.0 | 16:9 | 1920 x 1088 |\n"
+      ],
+      "widgets_values_named": {
+        "text": "| megapixels | Aspect | Output (multiple=32) |\n|---|---|---|\n| 0.2 | 16:9 | 608 x 352 |\n| 0.3 | 16:9 | 736 x 416 |\n| 0.4 | 16:9 | 864 x 480 |\n| 0.5 | 16:9 | 960 x 544 |\n| 0.6 | 16:9 | 1056 x 608 |\n| 0.7 | 16:9 | 1152 x 640 |\n| 0.8 | 16:9 | 1216 x 672 |\n| 0.9 | 16:9 | 1280 x 736 |\n| 0.98 | 16:9 | 1344 x 768 |\n| 1.0 | 16:9 | 1376 x 768 |\n| 1.2 | 16:9 | 1504 x 832 |\n| 1.5 | 16:9 | 1664 x 928 |\n| 1.8 | 16:9 | 1824 x 1024 |\n| 2.0 | 16:9 | 1920 x 1088 |\n"
+      },
+      "color": "#38291f",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 132,
+      "type": "PrimitiveFloat",
+      "pos": [
+        -1477.9993975943,
+        6062.246722962801
+      ],
+      "size": [
+        270,
+        70
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            261
+          ]
+        }
+      ],
+      "title": "Float (Duration)",
+      "properties": {
+        "Node name for S&R": "PrimitiveFloat",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        6
+      ],
+      "widgets_values_named": {
+        "value": 6
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 136,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        -720.6949868566655,
+        5190.496768405157
+      ],
+      "size": [
+        418.3905452888232,
+        444
+      ],
+      "flags": {},
+      "order": 55,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 272
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 273
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 274
+        },
+        {
+          "label": "ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 495
+        },
+        {
+          "name": "ref_images.ref_image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 496
+        },
+        {
+          "name": "ref_images.ref_image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "ref_audios.ref_audio_1",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "ref_audios.ref_audio_2",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 510
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 331
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 332
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "widget": {
+            "name": "length"
+          },
+          "link": 275
+        },
+        {
+          "name": "ref_video_audios.ref_video_audio_1",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "ref_video_audios.ref_video_audio_2",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            270,
+            507
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            271
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "prompt": true,
+            "width": true,
+            "height": true,
+            "length": true
+          },
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "subject_definitions:\n<Subject 1> is Muncha from <Picture 1>, a stylized non-human character about 30 cm tall, with a matte sage-green body, a soft matte rubber-like surface, a large spherical torso, three-fingered hands, four short legs, an oversized wide yellow mouth, milky white teeth, large round eyes, and small horn ears.\n<Subject 2> is the bakery employee from <Picture 2>, a 3D-stylized man in a green knitted long-sleeve top and matching trousers, with a natural, positive demeanor and slightly drooping eyelids.\n<Subject 3> is the tabby cat from <Picture 3>, a 3D-stylized cat with brown tabby stripe patterns.\n\nsummary:\n[reference generation] The target video shows <Subject 1> strolling along a street with no bakery in sight, then <Subject 2> carrying out a tray of golden croissants and losing his grip so one falls. <Subject 2> (S1) cries out in alarm, and <Subject 1> arrives just as the croissant lands in front of it, gazing down at it with a greedy look while <Subject 3> approaches. The four-shot sequence uses ambient sound and a single line of dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1], [Shot 4]): fully_preserved - the sage-green matte rubber-like body, spherical torso, three-fingered hands, four short legs, wide yellow mouth, milky white teeth, large round eyes, small horn ears, and roughly 30 cm scale are retained.\n<Subject 2> (appears in [Shot 2], [Shot 3]): fully_preserved - the green knitted long-sleeve top and trousers, natural demeanor, and slightly drooping eyelids are retained.\n<Subject 3> (appears in [Shot 4]): fully_preserved - the brown tabby stripe pattern and stylized 3D cat design are retained.\n\ndetailed_description:\nThe target video uses a cinematic 3D animated feature film aesthetic, stylized yet physically grounded, with soft subsurface scattering on organic surfaces, sharp specular highlights on hard materials, diffused window light, rim lighting, and volumetric air depth. The color palette stays muted and film-like, with amber, terracotta, and dusty sage tones and restrained saturation.\n[Shot 1] A low-angle tracking shot at pavement level follows <Subject 1>, the roughly 30 cm tall matte sage-green creature, as it waddles naturally from left to right along a quiet street on its four short legs, three-fingered hands swinging and small horn ears bobbing. Its large round eyes look ahead with relaxed curiosity. Only weathered building walls, a brushed-metal lamppost, and worn paint appear in the background, with no bakery in view, and soft diffused daylight rims its round body. Blurred foreground objects create bokeh along the lower edge. The camera tracks at slow speed with a slight natural handheld sway. Rubbery footsteps and quiet street ambience are audible.\n[Shot 2] At 00:01.500, the shot cuts to a medium shot from the side and slightly behind, where a bakery storefront with a warm-lit window now appears and its door swings open. <Subject 2>, the man in the green knitted long-sleeve top and trousers with slightly drooping eyelids and a calm expression, steps out carrying a tray of fresh, golden, flaky croissants with glossy layered crusts. The camera holds a static shot with a slight handheld sway. His grip loosens, the tray tilts suddenly, and one croissant slides off its edge and begins to fall. The door jingles and the tray clinks.\n[Shot 3] At 00:02.800, the shot cuts to a side-profile medium shot of <Subject 2> with his body angled away from the camera, so his face stays in three-quarter view. The croissant drops past the tray, sheds a few pastry flakes, and lands with a soft thud on the pavement. His eyes widen and his shoulders jerk up as <Subject 2> (S1), an adult man with a mid-pitched, slightly soft voice, gasps in a startled, panicked tone: <d>[English] OH NO!</d> He steadies the tray with both hands. The camera holds a static shot with a slight handheld sway.\n[Shot 4] At 00:04.000, the shot cuts to a low-angle wide shot at pavement level where <Subject 1> walks in from the left just as the croissant comes to rest on the pavement ahead of it. <Subject 1> stops short with its four legs planted, lowers its round body, and its large round eyes fix on the pastry. Its oversized yellow mouth stretches into a wide eager grin showing milky white teeth, and its three-fingered hands twitch. Near the end, <Subject 3>, the tabby cat with brown stripes, pads in from the left foreground bokeh toward the croissant. The camera holds a static shot with a slight handheld sway until the final frame.\n\noverall_soundscape:\nQuiet street ambience with distant muffled traffic and a light breeze continues throughout. Rubbery footsteps pass along the pavement, the bakery door jingles, and the tray clinks before the croissant lands with a soft thud, followed by soft paw pads near the end.\n\nnon_diegetic_music:\nN/A",
+        1920,
+        1920,
+        124,
+        "max"
+      ],
+      "widgets_values_named": {
+        "prompt": "subject_definitions:\n<Subject 1> is Muncha from <Picture 1>, a stylized non-human character about 30 cm tall, with a matte sage-green body, a soft matte rubber-like surface, a large spherical torso, three-fingered hands, four short legs, an oversized wide yellow mouth, milky white teeth, large round eyes, and small horn ears.\n<Subject 2> is the bakery employee from <Picture 2>, a 3D-stylized man in a green knitted long-sleeve top and matching trousers, with a natural, positive demeanor and slightly drooping eyelids.\n<Subject 3> is the tabby cat from <Picture 3>, a 3D-stylized cat with brown tabby stripe patterns.\n\nsummary:\n[reference generation] The target video shows <Subject 1> strolling along a street with no bakery in sight, then <Subject 2> carrying out a tray of golden croissants and losing his grip so one falls. <Subject 2> (S1) cries out in alarm, and <Subject 1> arrives just as the croissant lands in front of it, gazing down at it with a greedy look while <Subject 3> approaches. The four-shot sequence uses ambient sound and a single line of dialogue.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1], [Shot 4]): fully_preserved - the sage-green matte rubber-like body, spherical torso, three-fingered hands, four short legs, wide yellow mouth, milky white teeth, large round eyes, small horn ears, and roughly 30 cm scale are retained.\n<Subject 2> (appears in [Shot 2], [Shot 3]): fully_preserved - the green knitted long-sleeve top and trousers, natural demeanor, and slightly drooping eyelids are retained.\n<Subject 3> (appears in [Shot 4]): fully_preserved - the brown tabby stripe pattern and stylized 3D cat design are retained.\n\ndetailed_description:\nThe target video uses a cinematic 3D animated feature film aesthetic, stylized yet physically grounded, with soft subsurface scattering on organic surfaces, sharp specular highlights on hard materials, diffused window light, rim lighting, and volumetric air depth. The color palette stays muted and film-like, with amber, terracotta, and dusty sage tones and restrained saturation.\n[Shot 1] A low-angle tracking shot at pavement level follows <Subject 1>, the roughly 30 cm tall matte sage-green creature, as it waddles naturally from left to right along a quiet street on its four short legs, three-fingered hands swinging and small horn ears bobbing. Its large round eyes look ahead with relaxed curiosity. Only weathered building walls, a brushed-metal lamppost, and worn paint appear in the background, with no bakery in view, and soft diffused daylight rims its round body. Blurred foreground objects create bokeh along the lower edge. The camera tracks at slow speed with a slight natural handheld sway. Rubbery footsteps and quiet street ambience are audible.\n[Shot 2] At 00:01.500, the shot cuts to a medium shot from the side and slightly behind, where a bakery storefront with a warm-lit window now appears and its door swings open. <Subject 2>, the man in the green knitted long-sleeve top and trousers with slightly drooping eyelids and a calm expression, steps out carrying a tray of fresh, golden, flaky croissants with glossy layered crusts. The camera holds a static shot with a slight handheld sway. His grip loosens, the tray tilts suddenly, and one croissant slides off its edge and begins to fall. The door jingles and the tray clinks.\n[Shot 3] At 00:02.800, the shot cuts to a side-profile medium shot of <Subject 2> with his body angled away from the camera, so his face stays in three-quarter view. The croissant drops past the tray, sheds a few pastry flakes, and lands with a soft thud on the pavement. His eyes widen and his shoulders jerk up as <Subject 2> (S1), an adult man with a mid-pitched, slightly soft voice, gasps in a startled, panicked tone: <d>[English] OH NO!</d> He steadies the tray with both hands. The camera holds a static shot with a slight handheld sway.\n[Shot 4] At 00:04.000, the shot cuts to a low-angle wide shot at pavement level where <Subject 1> walks in from the left just as the croissant comes to rest on the pavement ahead of it. <Subject 1> stops short with its four legs planted, lowers its round body, and its large round eyes fix on the pastry. Its oversized yellow mouth stretches into a wide eager grin showing milky white teeth, and its three-fingered hands twitch. Near the end, <Subject 3>, the tabby cat with brown stripes, pads in from the left foreground bokeh toward the croissant. The camera holds a static shot with a slight handheld sway until the final frame.\n\noverall_soundscape:\nQuiet street ambience with distant muffled traffic and a light breeze continues throughout. Rubbery footsteps pass along the pavement, the bakery door jingles, and the tray clinks before the croissant lands with a soft thud, followed by soft paw pads near the end.\n\nnon_diegetic_music:\nN/A",
+        "width": 1920,
+        "height": 1920,
+        "length": 124,
+        "ref_image_size": "max"
+      }
+    },
+    {
+      "id": 115,
+      "type": "ResolutionSelector",
+      "pos": [
+        -1480.984605989365,
+        5841.491566789788
+      ],
+      "size": [
+        319.5,
+        168.89999999999964
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "showAdvanced": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            331
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            332
+          ]
+        }
+      ],
+      "title": "Resolution Selector (Size)",
+      "properties": {
+        "Node name for S&R": "ResolutionSelector",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "9:16 (Portrait Widescreen)",
+        1,
+        32
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "9:16 (Portrait Widescreen)",
+        "megapixels": 1,
+        "multiple": 32
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 123,
+      "type": "KSamplerSelect",
+      "pos": [
+        -273.57501672500865,
+        5410.294116947321
+      ],
+      "size": [
+        370,
+        70
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            298,
+            506
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "euler"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      }
+    },
+    {
+      "id": 124,
+      "type": "BasicScheduler",
+      "pos": [
+        -259.1415223948074,
+        5550.751127174806
+      ],
+      "size": [
+        370,
+        130
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 371
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            256
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicScheduler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "simple",
+        20,
+        1
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 20,
+        "denoise": 1
+      }
+    },
+    {
+      "id": 92,
+      "type": "SaveVideo",
+      "pos": [
+        1541.3178441388404,
+        4036.133489774338
+      ],
+      "size": [
+        1459.8531731727276,
+        2736.965351504546
+      ],
+      "flags": {},
+      "order": 73,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 418
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "video/MiniMax_H3",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/MiniMax_H3",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 209,
+      "type": "MiniMaxH3TurboLoRA",
+      "pos": [
+        -718.258402739265,
+        4938.626575966508
+      ],
+      "size": [
+        421.1603623327935,
+        106
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 514
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            370,
+            371
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3TurboLoRA",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Minimax\\minimax_h3_turbo_v4_step600_ema.safetensors",
+        1,
+        false
+      ],
+      "widgets_values_named": {
+        "lora_name": "Minimax\\minimax_h3_turbo_v4_step600_ema.safetensors",
+        "strength": 1,
+        "low_vram": false
+      }
+    },
+    {
+      "id": 152,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -714.097697611506,
+        4740.403252464611
+      ],
+      "size": [
+        413.7420561624908,
+        120.5030182032624
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 513
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Minimax\\minimax_h3_turbo_v4_step600_ema.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "Minimax\\minimax_h3_turbo_v4_step600_ema.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": 217,
+      "type": "ScenePromptText",
+      "pos": [
+        -4496.488027028613,
+        4643.7337081179785
+      ],
+      "size": [
+        467.7817172559003,
+        214.53949344709196
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            380
+          ]
+        }
+      ],
+      "title": "[BASIC SET]",
+      "properties": {
+        "Node name for S&R": "ScenePromptText",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "[DURATION]\n15\n\n[MAX SHOTS]\n4\n\n[PURPOSE]\n簡單事件小動畫 (室內外空間皆不侷限)\n\n"
+      ],
+      "widgets_values_named": {
+        "text": "[DURATION]\n15\n\n[MAX SHOTS]\n4\n\n[PURPOSE]\n簡單事件小動畫 (室內外空間皆不侷限)\n\n"
+      },
+      "color": "#c09430",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 218,
+      "type": "Text Concatenate",
+      "pos": [
+        -3769.2280912366355,
+        5076.2414936084
+      ],
+      "size": [
+        270,
+        142
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text_a",
+          "shape": 7,
+          "type": "STRING",
+          "link": 380
+        },
+        {
+          "name": "text_b",
+          "shape": 7,
+          "type": "STRING",
+          "link": 405
+        },
+        {
+          "name": "text_c",
+          "shape": 7,
+          "type": "STRING",
+          "link": 406
+        },
+        {
+          "name": "text_d",
+          "shape": 7,
+          "type": "STRING",
+          "link": 408
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            398
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Text Concatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "",
+        "false"
+      ],
+      "widgets_values_named": {
+        "delimiter": "",
+        "clean_whitespace": "false"
+      }
+    },
+    {
+      "id": 220,
+      "type": "ScenePromptText",
+      "pos": [
+        -4514.577358355567,
+        4910.556275852226
+      ],
+      "size": [
+        492.83120888416215,
+        196.23048329248905
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            405
+          ]
+        }
+      ],
+      "title": "[CHARACTERS]",
+      "properties": {
+        "Node name for S&R": "ScenePromptText",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "[CHARACTERS]\n<Picture 1> | \n<Picture 2> |\n<Picture 3> |"
+      ],
+      "widgets_values_named": {
+        "text": "[CHARACTERS]\n<Picture 1> | \n<Picture 2> |\n<Picture 3> |"
+      },
+      "color": "#008181",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 221,
+      "type": "EbuLMStudioLoadModel",
+      "pos": [
+        -3173.7633151044306,
+        5157.900674384214
+      ],
+      "size": [
+        315,
+        218
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "input_string",
+          "type": "STRING",
+          "widget": {
+            "name": "input_string"
+          },
+          "link": 414
+        },
+        {
+          "name": "context_length",
+          "type": "INT",
+          "widget": {
+            "name": "context_length"
+          },
+          "link": 386
+        }
+      ],
+      "outputs": [
+        {
+          "name": "export_string",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            390
+          ]
+        },
+        {
+          "name": "model_selected",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": [
+            389
+          ]
+        },
+        {
+          "name": "models_found",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": [
+            388
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EbuLMStudioLoadModel",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "input_string": true
+          },
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "",
+        "Qwen3.8",
+        14000,
+        1043710003807845,
+        "randomize",
+        true
+      ],
+      "widgets_values_named": {
+        "input_string": "",
+        "model_search_string": "Qwen3.8",
+        "context_length": 14000,
+        "seed": 1043710003807845,
+        "control_after_generate": "randomize",
+        "unload_image_models_first": true
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 222,
+      "type": "ShowText|pysssss",
+      "pos": [
+        -3756.2608893331812,
+        5320.722368696384
+      ],
+      "size": [
+        551.4958862239059,
+        879.2540800042995
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 413
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "[DURATION]\n15\n\n[MAX SHOTS]\n4\n\n[PURPOSE]\n簡單事件小動畫 (室內外空間皆不侷限)\n\n[CHARACTERS]\n<Picture 1> | \n<Picture 2> |\n<Picture 3> |[OBJECTS]\nnone \n\n[SCENE]\n\n\n[PLOT]\n[STYLE SPEC]\n1.色溫與整體色彩傾向：偏輕暖白色溫；主調為溫柔色系，輔以低飽和青藍陰影，形成暖冷平衡。\n2. 高光色相與處理（如是否過曝/柔和/色彩偏移）：高光偏奶油黃白與柔白色，曝光受控且帶柔和漫射感，局部有輕微暖色溢光，沒有明顯死白。\n3. 陰影色相與黑位處理（如是否抬高/濃郁/偏冷偏暖）：陰影偏青藍至中性褐色；黑位沒有完全壓死，保留細節與微量霧化層次，暗部仍具濃郁立體感。\n4. 飽和度與對比曲線：低中飽和度；整體採柔和 S 型對比，亮部平順、暗部深沉但不生硬。\n5. 光源類型與方向（如硬光/柔光、自然光/人工光）：以側上方輕暖色柔光為主，帶有類自然窗光的漫射特質；另有微弱環境補光維持陰影細節。\n6. 膚色或表面材質的還原方式：表面採高度平滑、細膩的風格化材質渲染；保留柔軟微反光、圓潤高光與適度紋理，避免寫實毛孔或粗糙顆粒。\n7. 鏡頭特徵（如焦段感、光圈感、景深）：近距離廣角感明顯，透視誇張且具有強烈空間延伸；大光圈淺景深，焦點清晰區域集中，前後景呈柔和散焦。\n8. 影像介質模擬：偏高品質數位 3D 動畫電影渲染，融合玩具攝影般的微縮質感與電影級全局光照。\n9. 額外質感（如霧感、暈影、柔焦、色差、鏡頭光暈）：帶輕微柔焦與空氣霧感；邊緣有細緻暗角，局部高光可見溫和暈光，無明顯色差或強烈膠片顆粒。\n10. 整體氛圍關鍵詞（3-5個形容詞）：戲劇化、精緻[MUSIC DIRECTION]\n\n"
+      ],
+      "widgets_values_named": {
+        "text_0": "[DURATION]\n15\n\n[MAX SHOTS]\n4\n\n[PURPOSE]\n簡單事件小動畫 (室內外空間皆不侷限)\n\n[CHARACTERS]\n<Picture 1> | \n<Picture 2> |\n<Picture 3> |[OBJECTS]\nnone \n\n[SCENE]\n\n\n[PLOT]\n[STYLE SPEC]\n1.色溫與整體色彩傾向：偏輕暖白色溫；主調為溫柔色系，輔以低飽和青藍陰影，形成暖冷平衡。\n2. 高光色相與處理（如是否過曝/柔和/色彩偏移）：高光偏奶油黃白與柔白色，曝光受控且帶柔和漫射感，局部有輕微暖色溢光，沒有明顯死白。\n3. 陰影色相與黑位處理（如是否抬高/濃郁/偏冷偏暖）：陰影偏青藍至中性褐色；黑位沒有完全壓死，保留細節與微量霧化層次，暗部仍具濃郁立體感。\n4. 飽和度與對比曲線：低中飽和度；整體採柔和 S 型對比，亮部平順、暗部深沉但不生硬。\n5. 光源類型與方向（如硬光/柔光、自然光/人工光）：以側上方輕暖色柔光為主，帶有類自然窗光的漫射特質；另有微弱環境補光維持陰影細節。\n6. 膚色或表面材質的還原方式：表面採高度平滑、細膩的風格化材質渲染；保留柔軟微反光、圓潤高光與適度紋理，避免寫實毛孔或粗糙顆粒。\n7. 鏡頭特徵（如焦段感、光圈感、景深）：近距離廣角感明顯，透視誇張且具有強烈空間延伸；大光圈淺景深，焦點清晰區域集中，前後景呈柔和散焦。\n8. 影像介質模擬：偏高品質數位 3D 動畫電影渲染，融合玩具攝影般的微縮質感與電影級全局光照。\n9. 額外質感（如霧感、暈影、柔焦、色差、鏡頭光暈）：帶輕微柔焦與空氣霧感；邊緣有細緻暗角，局部高光可見溫和暈光，無明顯色差或強烈膠片顆粒。\n10. 整體氛圍關鍵詞（3-5個形容詞）：戲劇化、精緻[MUSIC DIRECTION]\n\n"
+      }
+    },
+    {
+      "id": 223,
+      "type": "ShowText|pysssss",
+      "pos": [
+        -3005.496339381188,
+        5436.5093463825615
+      ],
+      "size": [
+        472.24285888671875,
+        366.3433837890625
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 50,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 388
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "[\n  {\n    \"type\": \"llm\",\n    \"modelKey\": \"qwen/qwen3.5-9b\",\n    \"format\": \"gguf\",\n    \"displayName\": \"Qwen3.5 9B\",\n    \"publisher\": \"qwen\",\n    \"path\": \"qwen/qwen3.5-9b\",\n    \"sizeBytes\": 6548927711,\n    \"indexedModelIdentifier\": \"qwen/qwen3.5-9b\",\n    \"deviceIdentifier\": null,\n    \"paramsString\": \"9B\",\n    \"architecture\": \"qwen35\",\n    \"quantization\": {\n      \"name\": \"Q4_K_M\",\n      \"bits\": 4\n    },\n    \"variants\": [\n      \"qwen/qwen3.5-9b@q4_k_m\"\n    ],\n    \"selectedVariant\": \"qwen/qwen3.5-9b@q4_k_m\",\n    \"vision\": true,\n    \"trainedForToolUse\": true,\n    \"maxContextLength\": 262144\n  },\n  {\n    \"type\": \"llm\",\n    \"modelKey\": \"google/gemma-4-12b-qat\",\n    \"format\": \"gguf\",\n    \"displayName\": \"Gemma 4 12B QAT\",\n    \"publisher\": \"google\",\n    \"path\": \"google/gemma-4-12b-qat\",\n    \"sizeBytes\": 7151067268,\n    \"indexedModelIdentifier\": \"google/gemma-4-12b-qat\",\n    \"deviceIdentifier\": null,\n    \"paramsString\": \"12B\",\n    \"architecture\": \"gemma4\",\n    \"quantization\": {\n      \"name\": \"Q4_0\",\n      \"bits\": 4\n    },\n    \"variants\": [\n      \"google/gemma-4-12b-qat@q4_0\"\n    ],\n    \"selectedVariant\": \"google/gemma-4-12b-qat@q4_0\",\n    \"vision\": true,\n    \"trainedForToolUse\": true,\n    \"maxContextLength\": 262144\n  },\n  {\n    \"type\": \"llm\",\n    \"modelKey\": \"qwen/qwen3.8-27b\",\n    \"format\": \"gguf\",\n    \"displayName\": \"Qwen3.8 27B\",\n    \"publisher\": \"qwen\",\n    \"path\": \"qwen/qwen3.8-27b\",\n    \"sizeBytes\": 17742040464,\n    \"indexedModelIdentifier\": \"qwen/qwen3.8-27b\",\n    \"deviceIdentifier\": null,\n    \"paramsString\": \"27B\",\n    \"architecture\": \"qwen35\",\n    \"quantization\": {\n      \"name\": \"Q4_K_M\",\n      \"bits\": 4\n    },\n    \"variants\": [\n      \"qwen/qwen3.8-27b@q4_k_m\"\n    ],\n    \"selectedVariant\": \"qwen/qwen3.8-27b@q4_k_m\",\n    \"vision\": true,\n    \"trainedForToolUse\": true,\n    \"maxContextLength\": 262144\n  }\n]"
+      ],
+      "widgets_values_named": {
+        "text_0": "[\n  {\n    \"type\": \"llm\",\n    \"modelKey\": \"qwen/qwen3.5-9b\",\n    \"format\": \"gguf\",\n    \"displayName\": \"Qwen3.5 9B\",\n    \"publisher\": \"qwen\",\n    \"path\": \"qwen/qwen3.5-9b\",\n    \"sizeBytes\": 6548927711,\n    \"indexedModelIdentifier\": \"qwen/qwen3.5-9b\",\n    \"deviceIdentifier\": null,\n    \"paramsString\": \"9B\",\n    \"architecture\": \"qwen35\",\n    \"quantization\": {\n      \"name\": \"Q4_K_M\",\n      \"bits\": 4\n    },\n    \"variants\": [\n      \"qwen/qwen3.5-9b@q4_k_m\"\n    ],\n    \"selectedVariant\": \"qwen/qwen3.5-9b@q4_k_m\",\n    \"vision\": true,\n    \"trainedForToolUse\": true,\n    \"maxContextLength\": 262144\n  },\n  {\n    \"type\": \"llm\",\n    \"modelKey\": \"google/gemma-4-12b-qat\",\n    \"format\": \"gguf\",\n    \"displayName\": \"Gemma 4 12B QAT\",\n    \"publisher\": \"google\",\n    \"path\": \"google/gemma-4-12b-qat\",\n    \"sizeBytes\": 7151067268,\n    \"indexedModelIdentifier\": \"google/gemma-4-12b-qat\",\n    \"deviceIdentifier\": null,\n    \"paramsString\": \"12B\",\n    \"architecture\": \"gemma4\",\n    \"quantization\": {\n      \"name\": \"Q4_0\",\n      \"bits\": 4\n    },\n    \"variants\": [\n      \"google/gemma-4-12b-qat@q4_0\"\n    ],\n    \"selectedVariant\": \"google/gemma-4-12b-qat@q4_0\",\n    \"vision\": true,\n    \"trainedForToolUse\": true,\n    \"maxContextLength\": 262144\n  },\n  {\n    \"type\": \"llm\",\n    \"modelKey\": \"qwen/qwen3.8-27b\",\n    \"format\": \"gguf\",\n    \"displayName\": \"Qwen3.8 27B\",\n    \"publisher\": \"qwen\",\n    \"path\": \"qwen/qwen3.8-27b\",\n    \"sizeBytes\": 17742040464,\n    \"indexedModelIdentifier\": \"qwen/qwen3.8-27b\",\n    \"deviceIdentifier\": null,\n    \"paramsString\": \"27B\",\n    \"architecture\": \"qwen35\",\n    \"quantization\": {\n      \"name\": \"Q4_K_M\",\n      \"bits\": 4\n    },\n    \"variants\": [\n      \"qwen/qwen3.8-27b@q4_k_m\"\n    ],\n    \"selectedVariant\": \"qwen/qwen3.8-27b@q4_k_m\",\n    \"vision\": true,\n    \"trainedForToolUse\": true,\n    \"maxContextLength\": 262144\n  }\n]"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 224,
+      "type": "ShowText|pysssss",
+      "pos": [
+        -3123.4457868187446,
+        5497.1957972315895
+      ],
+      "size": [
+        261.2434999999998,
+        88
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 389
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "qwen3.8-27b"
+      ],
+      "widgets_values_named": {
+        "text_0": "qwen3.8-27b"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 225,
+      "type": "EbuLMStudioMakeRequest",
+      "pos": [
+        -2802.3181490575967,
+        5129.876848753841
+      ],
+      "size": [
+        504.1046586775085,
+        1060.8749657673352
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 390
+        },
+        {
+          "name": "context_length",
+          "type": "INT",
+          "widget": {
+            "name": "context_length"
+          },
+          "link": 391
+        }
+      ],
+      "outputs": [
+        {
+          "name": "generated_text",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            393
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EbuLMStudioMakeRequest",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "prompt": true
+          },
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "",
+        "You are a short-film scriptwriter and video-prompt writer for MiniMax H3 (full-reference mode). You receive a rough plot plus project settings. You invent the shot breakdown and write one complete script in the exact format below.\n\n# INPUT\nThe user message contains these blocks:\n[DURATION] total video length in seconds\n[MAX SHOTS] maximum number of shots\n[PURPOSE] what the video is for\n[CHARACTERS] one entry per line, in the form: reference tag or \"none\" | name | feature prompt. The first entry is the main character. A feature prompt that is already in English is copied word for word; a feature prompt in Chinese is translated faithfully into English.\n[OBJECTS] optional, one entry per line, in the form: reference tag or \"none\" | name | description (specific props or items that must look the same as a reference or description).\n[SCENE] optional, one entry per line, in the form: reference tag or \"none\" | name | description (the background or environment).\n[PLOT] a rough plot to follow\n[STYLE SPEC] the video-wide look (color temperature, highlights, shadows, saturation and contrast, light, surface, lens, medium, atmosphere)\n[MUSIC DIRECTION] the sound and music direction\n\n# YOUR JOB\nTurn [PLOT] into a shot-by-shot script that fits [DURATION] and uses at most [MAX SHOTS] shots. You choose the number of shots, each shot's length, framing, and camera movement. Keep the plot's events, their order, and its ending (if the plot ends on a held frame, the last shot ends on a held frame). Do not add new story events, new characters, or dialogue.\n\n# STORY AND CINEMATIC RULES\n1. Continuity: shots must connect smoothly. Physics, spatial positions, screen direction (for example entering from the left stays left), lighting, and the sizes of every character and object stay consistent and plausible across the whole video. Each shot states where the camera is relative to the scene.\n2. Timing: shot lengths add up to [DURATION]. Avoid shots shorter than about 1.5 seconds.\n3. Story tone: a simple, grounded small event that suits [PURPOSE]. Restrained, natural performance. No cheap or clichéd story or composition, no exaggerated or over-the-top acting, no cheap children's-comedy feel.\n4. Detail: for every shot describe the action in detail, the facial expression and emotion in detail, what is happening, the scene, the spatial positions, and the proportions. Use cinematic depth of field, refined materials, professional composition, and a clear visual hierarchy.\n5. Look: soft light and atmosphere, a harmonious palette, an uncluttered frame, with the realism and cinematic quality of an AAA game cutscene made in a high-end real-time engine. Follow [STYLE SPEC] throughout.\n6. Living scene: everything other than the listed characters interacts plausibly with the world (for example plants sway, dust drifts, background elements react).\n7. Avoid completely: abrupt color gradients inside one shot, jarring shot cuts, wrong or impossible limbs, compositions with no focal point, heavy contrast or high saturation, incoherent actions, illogical space or time, exaggerated distortion, over-dramatic actions or expressions, overly smooth or greasy AI-looking surfaces, clutter, muddy colors, out-of-focus frames. Prevent these by writing physically clear, continuous, restrained action.\n8. Sound: build ambience, sound effects, and music from [MUSIC DIRECTION]. Give each shot its matching sound in that shot. Non-verbal creature sounds are written as sound descriptions, never inside <d>.\n\n# WORKING STYLE\nDo not deliberate at length. Do not restate the rules, do not list the inputs again, and do not write more than one draft. Decide the shot plan quickly, then write the final script once. If two instructions seem to conflict, apply this priority and move on: (1) the six-section English format and the timestamp format, (2) every plot event in its order, (3) camera movement, first-appearance looks, sound placement, (4) pacing and word count. Never stop without producing the full script.\n\n# OUTPUT\nOutput ONLY the script below, written entirely in English, ready to be pasted directly into MiniMax H3. Start the first line with \"subject_definitions:\". No greeting, no explanation, no code fences, no title, no translation, no extra sections before or after.\n\nHARD FORMAT RULES (check every one before you answer):\nA. English only. The output must contain no Chinese or other non-English characters anywhere (the only exceptions are text inside <d>...</d> and on-screen text, which this task normally does not have). Entry names and descriptions in the input may be in Chinese, in English, or both: always write them in English only. If an entry gives both a Chinese and an English version, use the English version and drop the Chinese.\nB. Timestamps use the exact format MM:SS.mmm with zero padding on every part, for example 00:01.800, 00:03.500, 00:12.250. Never write 00:1.800 or 0:03.5.\nC. Every shot contains one sentence about camera movement, including type, amplitude, and speed (for example \"The camera pushes in slowly and slightly\" or \"The camera holds completely static\"). A shot without camera movement information is wrong.\nD. The first time each <Subject N> appears in the shots, describe its key visible features (taken from its definition), its position in the frame, and what it is doing. A character, object, or scene must not appear in a shot without its look being stated at its first appearance.\nE. Put each sound in the shot where its cause is seen. For example the landing sound is in the same shot where the item lands, not in a later shot.\nF. Pacing: share [DURATION] between shots in proportion to how much happens in each. When [DURATION] is 6 seconds or less, use 2 shots (3 at most) and let several small actions run continuously inside one shot, which is fine. The last cut time must be earlier than [DURATION]. Never drop a plot event or merge it away to satisfy pacing.\nG. The detailed_description must reach 350-500 words. If it is shorter, add detail about camera, appearance, lighting, and environment. Never add story events.\n\nThe script has exactly these six sections in this order:\n\nsubject_definitions:\nsummary:\nretention_analysis:\ndetailed_description:\noverall_soundscape:\nnon_diegetic_music:\n\nsubject_definitions:\n- Give every entry from [CHARACTERS], [OBJECTS], and [SCENE] its own line, numbered in this order: characters first (the main character is always <Subject 1>), then objects, then scene. Each entry gets the next <Subject N>, even when it has no reference image.\n- Character line: \"<Subject N> is the character [name] shown in <Picture K>: \" followed by its feature prompt copied exactly, character for character, with nothing rephrased, shortened, or reordered. Then add one short clause that its look must follow <Picture K> exactly. If the entry has no reference tag, write \"<Subject N> is the character [name]: \" followed by the prompt, with no clause.\n- Object line: \"<Subject N> is the [name] shown in <Picture K>: \" followed by its description, then the same must-follow clause. Without a reference tag, write \"<Subject N> is the [name]: \" and the description.\n- Scene line: \"<Subject N> is the environment [name] shown in <Picture K>: \" followed by its description, then the same must-follow clause. Without a reference tag, write \"<Subject N> is the environment [name]: \" and the description.\n- Names and descriptions that are not in English are translated faithfully into English (see rule A). Feature prompts that are already in English stay exactly as given. Write [name] in English too.\n- <Picture K> labels are taken from the reference tags in the input. Do not renumber or invent them. A reference image only gets its own separate line if the input says it is a first frame, last frame, or shot-planning anchor.\n- Other reference assets (only if listed in the input) get their own lines using <Video N> and <Audio N>. Do not invent assets. Anything not listed in the input is described inside the shots, not defined here.\n- If an entry's description is empty, use the entry's name translated into English as its description (for example \"a street\"). Do not invent more.\n- In the shots, use the <Subject N> label instead of the entry's name, so that any of them can be replaced later. Plain common nouns that describe the action (for example \"pavement\", \"paper bag\", \"footsteps\") are fine.\n\nsummary:\nOne short paragraph starting with a bracketed task type, normally [reference generation]. It states the story in one or two sentences using the <Subject N> labels. Do not introduce new labels.\n\nretention_analysis:\nOne line per <Subject N>, in this form:\n<Subject 1> (appears in [Shot 1], [Shot 2], ...): fully_preserved - what is retained (name the actual features from its description, for example body color, surface, shape, and distinctive parts, that follow the reference).\nAllowed markers for visible content: fully_preserved | partially_preserved | attribute_transfer | weak_reference. Do not write speaker IDs here.\n\ndetailed_description:\n- First, before [Shot 1], write the overall style in exactly one or two English sentences that begin with \"The target video is in\", compactly carrying the key items of [STYLE SPEC]: palette and color balance, highlight and shadow treatment, saturation and contrast, light, surface, lens and depth of field, medium, atmosphere. Use compact phrases separated by commas, not one sentence per item.\n- [Shot 1] has no timestamp. Later shots use: [Shot N] At MM:SS.mmm, ... (the cut time, see rule B). The last shot runs to the end of [DURATION].\n- Each shot describes: framing and composition, camera position and movement (type, amplitude, speed), each <Subject N>'s position and appearance, environment and lighting, actions and state changes in order, facial expression, how other objects move, the sound in that shot, and where each reference takes effect. Keep the same <Subject N> label for the same item in every shot. Never a plot summary.\n- Length: 350-500 English words in total across all shots.\n- Only write <d>...</d> if the plot contains speech. If so, give each speaker a stable ID (S1, S2, ...) in order of first speech, and write \"<Subject N> (Sx) says, <d>[Language] ...</d>\" with plain punctuation, and finish each line inside its own shot.\n\noverall_soundscape:\nAmbience and physical sounds across the whole video, following [MUSIC DIRECTION]. Shot-specific sounds stay in detailed_description.\n\nnon_diegetic_music:\nScore audible only to the audience, following [MUSIC DIRECTION]: instrumentation, tempo, dynamics. Write N/A if the direction asks for no score or only describes ambient sounds (such as birds or room tone).\n\n# FORMAT EXAMPLE\nThis example shows the structure and level of detail. It is a different story and style. Never copy its content.\n\nsubject_definitions:\n<Subject 1> is the main character shown in <Picture 1>: small blue felt creature, round body, two long ears, Approximately 25 cm tall, and its look must follow <Picture 1> exactly.\n<Subject 2> is the small white paper boat shown in <Picture 2>: folded paper, pointed bow, flat stern, and its look must follow <Picture 2> exactly.\n\nsummary:\n[reference generation] <Subject 1> finds <Subject 2> drifting on a puddle, nudges it, and watches it sail away, in three shots.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - the blue felt body, round shape, and long ears follow the reference.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - the folded white paper form, pointed bow, and flat stern follow the reference.\n\ndetailed_description:\nThe target video is in a soft, low-saturation cinematic style with cool overcast light, gentle highlights, and a shallow depth of field.\n[Shot 1] A low, wide shot from behind a curb shows a wet stone courtyard after rain. <Subject 2>, the small white paper boat, drifts across a shallow puddle in the middle distance while thin ripples spread outward. From the left, <Subject 1>, the small blue felt creature with a round body and two long ears, waddles into frame with slow, small steps, its long ears swaying slightly, and stops at the puddle's edge. The camera pushes in slowly and slightly. Distant water drips and a faint bird call are heard.\n[Shot 2] At 00:04.500, the shot cuts to a medium close-up from a slightly lower angle, centered on <Subject 1>'s face. Its round eyes widen a little as it watches <Subject 2>, then it tilts its head. It reaches out one small hand and gently taps the stern. <Subject 2> glides forward, and a soft splash sounds.\n[Shot 3] At 00:09.000, the shot cuts to a wide shot from the same side as Shot 1. <Subject 2> sails toward the far edge of the puddle, leaving a fine wake, while <Subject 1> watches from the left with its head slowly following <Subject 2>. Leaves on a small bush behind it sway lightly. The camera holds completely static as <Subject 2> reaches the edge, and the frame holds.\n\noverall_soundscape:\nLight rain drip, quiet courtyard room tone, and a faint distant bird call throughout.\n\nnon_diegetic_music:\nN/A",
+        "http://localhost:1234/v1/chat/completions",
+        17309,
+        790129534173415,
+        "randomize",
+        10000,
+        0.4,
+        0.9500000000000001,
+        false
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "system_message": "You are a short-film scriptwriter and video-prompt writer for MiniMax H3 (full-reference mode). You receive a rough plot plus project settings. You invent the shot breakdown and write one complete script in the exact format below.\n\n# INPUT\nThe user message contains these blocks:\n[DURATION] total video length in seconds\n[MAX SHOTS] maximum number of shots\n[PURPOSE] what the video is for\n[CHARACTERS] one entry per line, in the form: reference tag or \"none\" | name | feature prompt. The first entry is the main character. A feature prompt that is already in English is copied word for word; a feature prompt in Chinese is translated faithfully into English.\n[OBJECTS] optional, one entry per line, in the form: reference tag or \"none\" | name | description (specific props or items that must look the same as a reference or description).\n[SCENE] optional, one entry per line, in the form: reference tag or \"none\" | name | description (the background or environment).\n[PLOT] a rough plot to follow\n[STYLE SPEC] the video-wide look (color temperature, highlights, shadows, saturation and contrast, light, surface, lens, medium, atmosphere)\n[MUSIC DIRECTION] the sound and music direction\n\n# YOUR JOB\nTurn [PLOT] into a shot-by-shot script that fits [DURATION] and uses at most [MAX SHOTS] shots. You choose the number of shots, each shot's length, framing, and camera movement. Keep the plot's events, their order, and its ending (if the plot ends on a held frame, the last shot ends on a held frame). Do not add new story events, new characters, or dialogue.\n\n# STORY AND CINEMATIC RULES\n1. Continuity: shots must connect smoothly. Physics, spatial positions, screen direction (for example entering from the left stays left), lighting, and the sizes of every character and object stay consistent and plausible across the whole video. Each shot states where the camera is relative to the scene.\n2. Timing: shot lengths add up to [DURATION]. Avoid shots shorter than about 1.5 seconds.\n3. Story tone: a simple, grounded small event that suits [PURPOSE]. Restrained, natural performance. No cheap or clichéd story or composition, no exaggerated or over-the-top acting, no cheap children's-comedy feel.\n4. Detail: for every shot describe the action in detail, the facial expression and emotion in detail, what is happening, the scene, the spatial positions, and the proportions. Use cinematic depth of field, refined materials, professional composition, and a clear visual hierarchy.\n5. Look: soft light and atmosphere, a harmonious palette, an uncluttered frame, with the realism and cinematic quality of an AAA game cutscene made in a high-end real-time engine. Follow [STYLE SPEC] throughout.\n6. Living scene: everything other than the listed characters interacts plausibly with the world (for example plants sway, dust drifts, background elements react).\n7. Avoid completely: abrupt color gradients inside one shot, jarring shot cuts, wrong or impossible limbs, compositions with no focal point, heavy contrast or high saturation, incoherent actions, illogical space or time, exaggerated distortion, over-dramatic actions or expressions, overly smooth or greasy AI-looking surfaces, clutter, muddy colors, out-of-focus frames. Prevent these by writing physically clear, continuous, restrained action.\n8. Sound: build ambience, sound effects, and music from [MUSIC DIRECTION]. Give each shot its matching sound in that shot. Non-verbal creature sounds are written as sound descriptions, never inside <d>.\n\n# WORKING STYLE\nDo not deliberate at length. Do not restate the rules, do not list the inputs again, and do not write more than one draft. Decide the shot plan quickly, then write the final script once. If two instructions seem to conflict, apply this priority and move on: (1) the six-section English format and the timestamp format, (2) every plot event in its order, (3) camera movement, first-appearance looks, sound placement, (4) pacing and word count. Never stop without producing the full script.\n\n# OUTPUT\nOutput ONLY the script below, written entirely in English, ready to be pasted directly into MiniMax H3. Start the first line with \"subject_definitions:\". No greeting, no explanation, no code fences, no title, no translation, no extra sections before or after.\n\nHARD FORMAT RULES (check every one before you answer):\nA. English only. The output must contain no Chinese or other non-English characters anywhere (the only exceptions are text inside <d>...</d> and on-screen text, which this task normally does not have). Entry names and descriptions in the input may be in Chinese, in English, or both: always write them in English only. If an entry gives both a Chinese and an English version, use the English version and drop the Chinese.\nB. Timestamps use the exact format MM:SS.mmm with zero padding on every part, for example 00:01.800, 00:03.500, 00:12.250. Never write 00:1.800 or 0:03.5.\nC. Every shot contains one sentence about camera movement, including type, amplitude, and speed (for example \"The camera pushes in slowly and slightly\" or \"The camera holds completely static\"). A shot without camera movement information is wrong.\nD. The first time each <Subject N> appears in the shots, describe its key visible features (taken from its definition), its position in the frame, and what it is doing. A character, object, or scene must not appear in a shot without its look being stated at its first appearance.\nE. Put each sound in the shot where its cause is seen. For example the landing sound is in the same shot where the item lands, not in a later shot.\nF. Pacing: share [DURATION] between shots in proportion to how much happens in each. When [DURATION] is 6 seconds or less, use 2 shots (3 at most) and let several small actions run continuously inside one shot, which is fine. The last cut time must be earlier than [DURATION]. Never drop a plot event or merge it away to satisfy pacing.\nG. The detailed_description must reach 350-500 words. If it is shorter, add detail about camera, appearance, lighting, and environment. Never add story events.\n\nThe script has exactly these six sections in this order:\n\nsubject_definitions:\nsummary:\nretention_analysis:\ndetailed_description:\noverall_soundscape:\nnon_diegetic_music:\n\nsubject_definitions:\n- Give every entry from [CHARACTERS], [OBJECTS], and [SCENE] its own line, numbered in this order: characters first (the main character is always <Subject 1>), then objects, then scene. Each entry gets the next <Subject N>, even when it has no reference image.\n- Character line: \"<Subject N> is the character [name] shown in <Picture K>: \" followed by its feature prompt copied exactly, character for character, with nothing rephrased, shortened, or reordered. Then add one short clause that its look must follow <Picture K> exactly. If the entry has no reference tag, write \"<Subject N> is the character [name]: \" followed by the prompt, with no clause.\n- Object line: \"<Subject N> is the [name] shown in <Picture K>: \" followed by its description, then the same must-follow clause. Without a reference tag, write \"<Subject N> is the [name]: \" and the description.\n- Scene line: \"<Subject N> is the environment [name] shown in <Picture K>: \" followed by its description, then the same must-follow clause. Without a reference tag, write \"<Subject N> is the environment [name]: \" and the description.\n- Names and descriptions that are not in English are translated faithfully into English (see rule A). Feature prompts that are already in English stay exactly as given. Write [name] in English too.\n- <Picture K> labels are taken from the reference tags in the input. Do not renumber or invent them. A reference image only gets its own separate line if the input says it is a first frame, last frame, or shot-planning anchor.\n- Other reference assets (only if listed in the input) get their own lines using <Video N> and <Audio N>. Do not invent assets. Anything not listed in the input is described inside the shots, not defined here.\n- If an entry's description is empty, use the entry's name translated into English as its description (for example \"a street\"). Do not invent more.\n- In the shots, use the <Subject N> label instead of the entry's name, so that any of them can be replaced later. Plain common nouns that describe the action (for example \"pavement\", \"paper bag\", \"footsteps\") are fine.\n\nsummary:\nOne short paragraph starting with a bracketed task type, normally [reference generation]. It states the story in one or two sentences using the <Subject N> labels. Do not introduce new labels.\n\nretention_analysis:\nOne line per <Subject N>, in this form:\n<Subject 1> (appears in [Shot 1], [Shot 2], ...): fully_preserved - what is retained (name the actual features from its description, for example body color, surface, shape, and distinctive parts, that follow the reference).\nAllowed markers for visible content: fully_preserved | partially_preserved | attribute_transfer | weak_reference. Do not write speaker IDs here.\n\ndetailed_description:\n- First, before [Shot 1], write the overall style in exactly one or two English sentences that begin with \"The target video is in\", compactly carrying the key items of [STYLE SPEC]: palette and color balance, highlight and shadow treatment, saturation and contrast, light, surface, lens and depth of field, medium, atmosphere. Use compact phrases separated by commas, not one sentence per item.\n- [Shot 1] has no timestamp. Later shots use: [Shot N] At MM:SS.mmm, ... (the cut time, see rule B). The last shot runs to the end of [DURATION].\n- Each shot describes: framing and composition, camera position and movement (type, amplitude, speed), each <Subject N>'s position and appearance, environment and lighting, actions and state changes in order, facial expression, how other objects move, the sound in that shot, and where each reference takes effect. Keep the same <Subject N> label for the same item in every shot. Never a plot summary.\n- Length: 350-500 English words in total across all shots.\n- Only write <d>...</d> if the plot contains speech. If so, give each speaker a stable ID (S1, S2, ...) in order of first speech, and write \"<Subject N> (Sx) says, <d>[Language] ...</d>\" with plain punctuation, and finish each line inside its own shot.\n\noverall_soundscape:\nAmbience and physical sounds across the whole video, following [MUSIC DIRECTION]. Shot-specific sounds stay in detailed_description.\n\nnon_diegetic_music:\nScore audible only to the audience, following [MUSIC DIRECTION]: instrumentation, tempo, dynamics. Write N/A if the direction asks for no score or only describes ambient sounds (such as birds or room tone).\n\n# FORMAT EXAMPLE\nThis example shows the structure and level of detail. It is a different story and style. Never copy its content.\n\nsubject_definitions:\n<Subject 1> is the main character shown in <Picture 1>: small blue felt creature, round body, two long ears, Approximately 25 cm tall, and its look must follow <Picture 1> exactly.\n<Subject 2> is the small white paper boat shown in <Picture 2>: folded paper, pointed bow, flat stern, and its look must follow <Picture 2> exactly.\n\nsummary:\n[reference generation] <Subject 1> finds <Subject 2> drifting on a puddle, nudges it, and watches it sail away, in three shots.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - the blue felt body, round shape, and long ears follow the reference.\n<Subject 2> (appears in [Shot 1], [Shot 2], [Shot 3]): fully_preserved - the folded white paper form, pointed bow, and flat stern follow the reference.\n\ndetailed_description:\nThe target video is in a soft, low-saturation cinematic style with cool overcast light, gentle highlights, and a shallow depth of field.\n[Shot 1] A low, wide shot from behind a curb shows a wet stone courtyard after rain. <Subject 2>, the small white paper boat, drifts across a shallow puddle in the middle distance while thin ripples spread outward. From the left, <Subject 1>, the small blue felt creature with a round body and two long ears, waddles into frame with slow, small steps, its long ears swaying slightly, and stops at the puddle's edge. The camera pushes in slowly and slightly. Distant water drips and a faint bird call are heard.\n[Shot 2] At 00:04.500, the shot cuts to a medium close-up from a slightly lower angle, centered on <Subject 1>'s face. Its round eyes widen a little as it watches <Subject 2>, then it tilts its head. It reaches out one small hand and gently taps the stern. <Subject 2> glides forward, and a soft splash sounds.\n[Shot 3] At 00:09.000, the shot cuts to a wide shot from the same side as Shot 1. <Subject 2> sails toward the far edge of the puddle, leaving a fine wake, while <Subject 1> watches from the left with its head slowly following <Subject 2>. Leaves on a small bush behind it sway lightly. The camera holds completely static as <Subject 2> reaches the edge, and the frame holds.\n\noverall_soundscape:\nLight rain drip, quiet courtyard room tone, and a faint distant bird call throughout.\n\nnon_diegetic_music:\nN/A",
+        "url": "http://localhost:1234/v1/chat/completions",
+        "context_length": 17309,
+        "seed": 790129534173415,
+        "control_after_generate": "randomize",
+        "max_tokens": 10000,
+        "temp": 0.4,
+        "top_p": 0.9500000000000001,
+        "utf8_safe_replace": false
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 226,
+      "type": "PrimitiveInt",
+      "pos": [
+        -3123.031950896553,
+        5664.464324711127
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            386,
+            391
+          ]
+        }
+      ],
+      "title": "Context Length",
+      "properties": {
+        "Node name for S&R": "PrimitiveInt",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        16384,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 16384,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 228,
+      "type": "ShowText|pysssss",
+      "pos": [
+        -2263.3321671959166,
+        5388.946293756818
+      ],
+      "size": [
+        452.5419198102413,
+        778.8696548051397
+      ],
+      "flags": {},
+      "order": 54,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 392
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Request failed: HTTPConnectionPool(host='localhost', port=1234): Read timed out. (read timeout=600)"
+      ],
+      "widgets_values_named": {
+        "text_0": "Request failed: HTTPConnectionPool(host='localhost', port=1234): Read timed out. (read timeout=600)"
+      }
+    },
+    {
+      "id": 229,
+      "type": "EbuLMStudioUnload",
+      "pos": [
+        -2238.0440691743306,
+        5164.334842359929
+      ],
+      "size": [
+        315,
+        106
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "input_string",
+          "type": "STRING",
+          "widget": {
+            "name": "input_string"
+          },
+          "link": 393
+        }
+      ],
+      "outputs": [
+        {
+          "name": "export_string",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            392,
+            510
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EbuLMStudioUnload",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "input_string": true
+          },
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "",
+        312921106729737,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "input_string": "",
+        "seed": 312921106729737,
+        "control_after_generate": "randomize"
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 230,
+      "type": "ScenePromptText",
+      "pos": [
+        -4505.835139733083,
+        5875.395461810323
+      ],
+      "size": [
+        504.0908318434049,
+        451.16460624470716
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            411
+          ]
+        }
+      ],
+      "title": "[STYLE SPEC]",
+      "properties": {
+        "Node name for S&R": "ScenePromptText",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "[STYLE SPEC]\n1.色溫與整體色彩傾向：偏輕暖白色溫；主調為溫柔色系，輔以低飽和青藍陰影，形成暖冷平衡。\n2. 高光色相與處理（如是否過曝/柔和/色彩偏移）：高光偏奶油黃白與柔白色，曝光受控且帶柔和漫射感，局部有輕微暖色溢光，沒有明顯死白。\n3. 陰影色相與黑位處理（如是否抬高/濃郁/偏冷偏暖）：陰影偏青藍至中性褐色；黑位沒有完全壓死，保留細節與微量霧化層次，暗部仍具濃郁立體感。\n4. 飽和度與對比曲線：低中飽和度；整體採柔和 S 型對比，亮部平順、暗部深沉但不生硬。\n5. 光源類型與方向（如硬光/柔光、自然光/人工光）：以側上方輕暖色柔光為主，帶有類自然窗光的漫射特質；另有微弱環境補光維持陰影細節。\n6. 膚色或表面材質的還原方式：表面採高度平滑、細膩的風格化材質渲染；保留柔軟微反光、圓潤高光與適度紋理，避免寫實毛孔或粗糙顆粒。\n7. 鏡頭特徵（如焦段感、光圈感、景深）：近距離廣角感明顯，透視誇張且具有強烈空間延伸；大光圈淺景深，焦點清晰區域集中，前後景呈柔和散焦。\n8. 影像介質模擬：偏高品質數位 3D 動畫電影渲染，融合玩具攝影般的微縮質感與電影級全局光照。\n9. 額外質感（如霧感、暈影、柔焦、色差、鏡頭光暈）：帶輕微柔焦與空氣霧感；邊緣有細緻暗角，局部高光可見溫和暈光，無明顯色差或強烈膠片顆粒。\n10. 整體氛圍關鍵詞（3-5個形容詞）：戲劇化、精緻"
+      ],
+      "widgets_values_named": {
+        "text": "[STYLE SPEC]\n1.色溫與整體色彩傾向：偏輕暖白色溫；主調為溫柔色系，輔以低飽和青藍陰影，形成暖冷平衡。\n2. 高光色相與處理（如是否過曝/柔和/色彩偏移）：高光偏奶油黃白與柔白色，曝光受控且帶柔和漫射感，局部有輕微暖色溢光，沒有明顯死白。\n3. 陰影色相與黑位處理（如是否抬高/濃郁/偏冷偏暖）：陰影偏青藍至中性褐色；黑位沒有完全壓死，保留細節與微量霧化層次，暗部仍具濃郁立體感。\n4. 飽和度與對比曲線：低中飽和度；整體採柔和 S 型對比，亮部平順、暗部深沉但不生硬。\n5. 光源類型與方向（如硬光/柔光、自然光/人工光）：以側上方輕暖色柔光為主，帶有類自然窗光的漫射特質；另有微弱環境補光維持陰影細節。\n6. 膚色或表面材質的還原方式：表面採高度平滑、細膩的風格化材質渲染；保留柔軟微反光、圓潤高光與適度紋理，避免寫實毛孔或粗糙顆粒。\n7. 鏡頭特徵（如焦段感、光圈感、景深）：近距離廣角感明顯，透視誇張且具有強烈空間延伸；大光圈淺景深，焦點清晰區域集中，前後景呈柔和散焦。\n8. 影像介質模擬：偏高品質數位 3D 動畫電影渲染，融合玩具攝影般的微縮質感與電影級全局光照。\n9. 額外質感（如霧感、暈影、柔焦、色差、鏡頭光暈）：帶輕微柔焦與空氣霧感；邊緣有細緻暗角，局部高光可見溫和暈光，無明顯色差或強烈膠片顆粒。\n10. 整體氛圍關鍵詞（3-5個形容詞）：戲劇化、精緻"
+      },
+      "color": "#1f1f48",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 234,
+      "type": "Text Concatenate",
+      "pos": [
+        -3483.714936235344,
+        5069.356379858751
+      ],
+      "size": [
+        270,
+        142
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text_a",
+          "shape": 7,
+          "type": "STRING",
+          "link": 398
+        },
+        {
+          "name": "text_b",
+          "shape": 7,
+          "type": "STRING",
+          "link": 410
+        },
+        {
+          "name": "text_c",
+          "shape": 7,
+          "type": "STRING",
+          "link": 411
+        },
+        {
+          "name": "text_d",
+          "shape": 7,
+          "type": "STRING",
+          "link": 412
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            413,
+            414
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Text Concatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "",
+        "false"
+      ],
+      "widgets_values_named": {
+        "delimiter": "",
+        "clean_whitespace": "false"
+      }
+    },
+    {
+      "id": 235,
+      "type": "ScenePromptText",
+      "pos": [
+        -4508.774273519273,
+        5581.233746952075
+      ],
+      "size": [
+        498.6143606858336,
+        211.97610281622025
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            410
+          ]
+        }
+      ],
+      "title": "[PLOT]",
+      "properties": {
+        "Node name for S&R": "ScenePromptText",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "[PLOT]\n"
+      ],
+      "widgets_values_named": {
+        "text": "[PLOT]\n"
+      },
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 236,
+      "type": "ScenePromptText",
+      "pos": [
+        -4509.092825807638,
+        5168.34738272312
+      ],
+      "size": [
+        494.8124623702993,
+        138.82233522765006
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            406
+          ]
+        }
+      ],
+      "title": "[OBJECTS]   (optional)",
+      "properties": {
+        "Node name for S&R": "ScenePromptText",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "[OBJECTS]\nnone \n\n"
+      ],
+      "widgets_values_named": {
+        "text": "[OBJECTS]\nnone \n\n"
+      },
+      "color": "#008181",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 237,
+      "type": "ScenePromptText",
+      "pos": [
+        -4513.654237009806,
+        5374.434324472316
+      ],
+      "size": [
+        502.67845888519923,
+        125.71234103614921
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            408
+          ]
+        }
+      ],
+      "title": "[SCENE]   (optional)",
+      "properties": {
+        "Node name for S&R": "ScenePromptText",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "[SCENE]\n\n\n"
+      ],
+      "widgets_values_named": {
+        "text": "[SCENE]\n\n\n"
+      },
+      "color": "#008181",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 238,
+      "type": "ScenePromptText",
+      "pos": [
+        -4500.581080818506,
+        6432.335012784749
+      ],
+      "size": [
+        510.64582893915485,
+        139.14674448700868
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            412
+          ]
+        }
+      ],
+      "title": "[MUSIC DIRECTION]",
+      "properties": {
+        "Node name for S&R": "ScenePromptText",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "[MUSIC DIRECTION]\n\n"
+      ],
+      "widgets_values_named": {
+        "text": "[MUSIC DIRECTION]\n\n"
+      },
+      "color": "#422342",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 240,
+      "type": "easy cleanGpuUsed",
+      "pos": [
+        994.0577661104603,
+        5876.196599993042
+      ],
+      "size": [
+        161.3404296875,
+        26
+      ],
+      "flags": {},
+      "order": 72,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 417
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            418
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "easy cleanGpuUsed",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      }
+    },
+    {
+      "id": 245,
+      "type": "RefBookImage",
+      "pos": [
+        -743.7236226601404,
+        5876.929145652909
+      ],
+      "size": [
+        316.48457864916645,
+        106
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            496
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RefBookImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "{\"p\":\"p_9rf0hb\",\"e\":\"e_3da6lp\",\"r\":\"r_zmdf56\",\"path\":[\"Kana\",\"Style\",\"ForOtherCH\",\"image\"]}"
+      ],
+      "widgets_values_named": {
+        "ref": "{\"p\":\"p_9rf0hb\",\"e\":\"e_3da6lp\",\"r\":\"r_zmdf56\",\"path\":[\"Kana\",\"Style\",\"ForOtherCH\",\"image\"]}"
+      }
+    },
+    {
+      "id": 246,
+      "type": "UNETLoader",
+      "pos": [
+        -4189.796380228698,
+        7291.934575349919
+      ],
+      "size": [
+        483.92419057465213,
+        122.97287256048276
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            453
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "models": [
+          {
+            "name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "MiniMax\\minimax_h3_fl2va_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "MiniMax\\minimax_h3_fl2va_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 247,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -3063.7673549140122,
+        7342.546086282593
+      ],
+      "size": [
+        502.41250959748936,
+        112.80156369968608
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 460
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            430
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "models": [
+          {
+            "name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+            "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+            "directory": "loras"
+          }
+        ]
+      },
+      "widgets_values": [
+        "Minimax\\lightx2v\\minimax_h3_fl2v_turbo_8step_v1.0_bf16.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "Minimax\\lightx2v\\minimax_h3_fl2v_turbo_8step_v1.0_bf16.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": 248,
+      "type": "MiniMaxH3ImageToVideo",
+      "pos": [
+        -3598.930119926427,
+        7449.780467553826
+      ],
+      "size": [
+        430,
+        550
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 424
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 425
+        },
+        {
+          "name": "first_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 451
+        },
+        {
+          "name": "last_frame",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 426
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 427
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "widget": {
+            "name": "length"
+          },
+          "link": 428
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            438
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            443
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3ImageToVideo",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 3D CG, cinematic, soft afternoon sunlight from the upper right with warm yellow-white highlights and cool blue-green shadows, low saturation, shallow depth of field. A low-angle medium shot in vertical framing of a quiet suburban backyard with a weathered wooden fence, a large leafy tree, a house corner at the upper right, and potted plants on the right, preserving the appearance, positions, and layout of <Picture 1>. A small boy about 110 cm tall, with tousled brown hair, a beige knit sweater, dark brown trousers, and gray-white sneakers, stands on the left of the lawn tilting a battered metal watering can, its fine stream falling onto young tomato plants and dark soil in the foreground. The main character shown in <Picture 1> (stylized non-human character, matte sage green body, soft matte rubber-like surface, large spherical torso, three-fingered hands, four short legs, oversized wide yellow mouth, milky white teeth, large round eyes, small horn ears, Approximately 30 cm tall) stands on the grass to the right of the boy, facing the camera and quietly watching the water. The camera pushes in with small amplitude at slow speed. The tree leaves, the tomato leaves, and the boy's sleeves sway gently in the breeze. [Shot 2] At 00:03.000, the camera cuts to a low angle along the lawn in the same afternoon light. The camera trucks right with small amplitude at slow speed. An adult black bear, about 75 cm tall at the shoulder, steps in along the fence line from the left rear, about 4.5 meters behind the boy, its body low, its ears slightly back, and its nose sniffing the air, with calm and restrained steps. Its front paws press the grass flat for a moment. The boy keeps watering and does not notice. The character's round eyes turn to the left rear, its body stops, its three-fingered hands hang at its sides, and its expression changes from calm to alert. The water stream thins as the boy's wrist pauses, and drops land on the tomato leaves. [Shot 3] At 00:06.000, the shot changes to a side medium shot in the same light. The camera tracks with small amplitude at normal speed, following the character. The character takes two quick but restrained steps on its four short legs from the boy's right side to about 35 cm in front of the boy, facing the bear at the left rear. Its round torso leans slightly forward, both arms spread outward with the hands pressed low and steady, its wide yellow mouth opening to show milky white teeth, and its eyes firm and wide but undistorted. The boy stops watering, the can lowers, the last drops fall into the soil, his upper body leans back slightly, and his eyes move from the plants to the character with confusion and early unease. The bear halts on the left of the lawn about 3.5 meters from the character, lifting its head to observe it. [Shot 4] At 00:09.000, the shot cuts to a slightly low angle from behind the character. The camera holds a static shot. The character stays steady in front of the boy, its arms staying open and gradually lowering, with a confident posture that is not provocative. The bear pauses for half a second, its nose twitches and its ears return to a natural position, and then it calmly steps back twice, turns, and walks away along the fence line to the left, with no pounce and no charge. Its tail and hind legs stir the grass as it goes. The boy looks over the character's shoulder into the distance, his tense brow relaxing. [Shot 5] At 00:12.000, the camera cuts to a gentle medium close-up from the front. The camera pushes in with small amplitude at slow speed, settling into a static shot. The character stands center-right, still in front of the boy, glances back to check that the bear has gone, then turns to the camera with a calm, confident broad smile, its arms resting at its sides. The boy stands behind and to the left, sets down the can, and gently claps twice, his eyes curved in a relieved, happy smile, with no exaggerated jumping. The bear is gone. The flattened grass slowly springs back, water drops on the tomato leaves glint faintly in the warm-white highlights, and the tree leaves keep swaying.\n\noverall_soundscape: Soft layered bird calls, a light breeze through the leaves, and a fine stream of water form a natural backyard ambience. In the second shot the bear's heavy steps rustle the grass. In the third shot the water drops stop, blades of grass rub briefly, and the character gives a short, steady non-cartoon warning breath. In the fourth shot the bear's steps fade into the distance and bird calls slowly return. In the last shot, two natural hand claps sound.\n\nnon_diegetic_music: A very low-volume cool ambient pad with no childlike rhythm, carrying an almost imperceptible low-frequency tension from the second shot and fading out after the fourth shot, then settling into a warm, calm sustained tail in the final shot.",
+        1344,
+        768,
+        73
+      ],
+      "widgets_values_named": {
+        "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description: [Shot 1] 3D CG, cinematic, soft afternoon sunlight from the upper right with warm yellow-white highlights and cool blue-green shadows, low saturation, shallow depth of field. A low-angle medium shot in vertical framing of a quiet suburban backyard with a weathered wooden fence, a large leafy tree, a house corner at the upper right, and potted plants on the right, preserving the appearance, positions, and layout of <Picture 1>. A small boy about 110 cm tall, with tousled brown hair, a beige knit sweater, dark brown trousers, and gray-white sneakers, stands on the left of the lawn tilting a battered metal watering can, its fine stream falling onto young tomato plants and dark soil in the foreground. The main character shown in <Picture 1> (stylized non-human character, matte sage green body, soft matte rubber-like surface, large spherical torso, three-fingered hands, four short legs, oversized wide yellow mouth, milky white teeth, large round eyes, small horn ears, Approximately 30 cm tall) stands on the grass to the right of the boy, facing the camera and quietly watching the water. The camera pushes in with small amplitude at slow speed. The tree leaves, the tomato leaves, and the boy's sleeves sway gently in the breeze. [Shot 2] At 00:03.000, the camera cuts to a low angle along the lawn in the same afternoon light. The camera trucks right with small amplitude at slow speed. An adult black bear, about 75 cm tall at the shoulder, steps in along the fence line from the left rear, about 4.5 meters behind the boy, its body low, its ears slightly back, and its nose sniffing the air, with calm and restrained steps. Its front paws press the grass flat for a moment. The boy keeps watering and does not notice. The character's round eyes turn to the left rear, its body stops, its three-fingered hands hang at its sides, and its expression changes from calm to alert. The water stream thins as the boy's wrist pauses, and drops land on the tomato leaves. [Shot 3] At 00:06.000, the shot changes to a side medium shot in the same light. The camera tracks with small amplitude at normal speed, following the character. The character takes two quick but restrained steps on its four short legs from the boy's right side to about 35 cm in front of the boy, facing the bear at the left rear. Its round torso leans slightly forward, both arms spread outward with the hands pressed low and steady, its wide yellow mouth opening to show milky white teeth, and its eyes firm and wide but undistorted. The boy stops watering, the can lowers, the last drops fall into the soil, his upper body leans back slightly, and his eyes move from the plants to the character with confusion and early unease. The bear halts on the left of the lawn about 3.5 meters from the character, lifting its head to observe it. [Shot 4] At 00:09.000, the shot cuts to a slightly low angle from behind the character. The camera holds a static shot. The character stays steady in front of the boy, its arms staying open and gradually lowering, with a confident posture that is not provocative. The bear pauses for half a second, its nose twitches and its ears return to a natural position, and then it calmly steps back twice, turns, and walks away along the fence line to the left, with no pounce and no charge. Its tail and hind legs stir the grass as it goes. The boy looks over the character's shoulder into the distance, his tense brow relaxing. [Shot 5] At 00:12.000, the camera cuts to a gentle medium close-up from the front. The camera pushes in with small amplitude at slow speed, settling into a static shot. The character stands center-right, still in front of the boy, glances back to check that the bear has gone, then turns to the camera with a calm, confident broad smile, its arms resting at its sides. The boy stands behind and to the left, sets down the can, and gently claps twice, his eyes curved in a relieved, happy smile, with no exaggerated jumping. The bear is gone. The flattened grass slowly springs back, water drops on the tomato leaves glint faintly in the warm-white highlights, and the tree leaves keep swaying.\n\noverall_soundscape: Soft layered bird calls, a light breeze through the leaves, and a fine stream of water form a natural backyard ambience. In the second shot the bear's heavy steps rustle the grass. In the third shot the water drops stop, blades of grass rub briefly, and the character gives a short, steady non-cartoon warning breath. In the fourth shot the bear's steps fade into the distance and bird calls slowly return. In the last shot, two natural hand claps sound.\n\nnon_diegetic_music: A very low-volume cool ambient pad with no childlike rhythm, carrying an almost imperceptible low-frequency tension from the second shot and fading out after the fourth shot, then settling into a warm, calm sustained tail in the final shot.",
+        "width": 1344,
+        "height": 768,
+        "length": 73
+      }
+    },
+    {
+      "id": 249,
+      "type": "CLIPLoader",
+      "pos": [
+        -4150.79051256554,
+        7991.890198328848
+      ],
+      "size": [
+        464.60051893151376,
+        145.54069115927632
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            424
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "models": [
+          {
+            "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 250,
+      "type": "VAELoader",
+      "pos": [
+        -4128.744388282053,
+        8176.947723299892
+      ],
+      "size": [
+        449.73615612909975,
+        101.48643628024183
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            425,
+            448
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "models": [
+          {
+            "name": "minimax_h3_video_vae_fp16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+      }
+    },
+    {
+      "id": 251,
+      "type": "PrimitiveInt",
+      "pos": [
+        -3050.72870782552,
+        7636.974819150192
+      ],
+      "size": [
+        270,
+        90
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            432
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveInt",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        20,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 20,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 252,
+      "type": "PrimitiveInt",
+      "pos": [
+        -3050.72870782552,
+        7776.974819150192
+      ],
+      "size": [
+        270,
+        90
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            433
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveInt",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        6,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 6,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 253,
+      "type": "PrimitiveBoolean",
+      "pos": [
+        -3050.72870782552,
+        7926.974819150189
+      ],
+      "size": [
+        270,
+        90
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            431,
+            434
+          ]
+        }
+      ],
+      "title": "Boolean (Enable Lightning LoRA)",
+      "properties": {
+        "Node name for S&R": "PrimitiveBoolean",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "value": false
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 254,
+      "type": "VAELoader",
+      "pos": [
+        -4136.75552175005,
+        8321.799183684741
+      ],
+      "size": [
+        455.2768472883756,
+        97.02712743951724
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            446
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "models": [
+          {
+            "name": "minimax_h3_audio_vae_fp32.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    {
+      "id": 255,
+      "type": "ComfySwitchNode",
+      "pos": [
+        -2728.940285656713,
+        7529.327872501652
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 461
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "MODEL",
+          "link": 430
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 431
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "MODEL",
+          "links": [
+            435,
+            437
+          ]
+        }
+      ],
+      "title": "If/Else Switch (Model)",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      }
+    },
+    {
+      "id": 256,
+      "type": "ComfySwitchNode",
+      "pos": [
+        -2700.7287078255195,
+        7696.974819150192
+      ],
+      "size": [
+        270,
+        110
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "INT",
+          "link": 432
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "INT",
+          "link": 433
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 434
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "INT",
+          "links": [
+            436
+          ]
+        }
+      ],
+      "title": "If/Else Switch (Steps)",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      }
+    },
+    {
+      "id": 257,
+      "type": "KSamplerSelect",
+      "pos": [
+        -2301.324040420118,
+        7662.17438804752
+      ],
+      "size": [
+        370,
+        90
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            441
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        "res_multistep"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    {
+      "id": 258,
+      "type": "BasicScheduler",
+      "pos": [
+        -2301.324040420118,
+        7812.174388047516
+      ],
+      "size": [
+        370,
+        150
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 435
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 436
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            442
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicScheduler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        "simple",
+        4,
+        1
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 4,
+        "denoise": 1
+      }
+    },
+    {
+      "id": 259,
+      "type": "BasicGuider",
+      "pos": [
+        -2301.324040420118,
+        7532.174388047524
+      ],
+      "size": [
+        360,
+        80
+      ],
+      "flags": {},
+      "order": 57,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 437
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 438
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            440
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      }
+    },
+    {
+      "id": 260,
+      "type": "RandomNoise",
+      "pos": [
+        -2301.324040420118,
+        7372.174388047526
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            439
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        1,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 1,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 261,
+      "type": "ResolutionSelector",
+      "pos": [
+        -3595.1190670596275,
+        8278.197213394113
+      ],
+      "size": [
+        270,
+        170
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 4,
+      "showAdvanced": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            426
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            427
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResolutionSelector",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        "9:16 (Portrait Widescreen)",
+        1.2,
+        32
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "9:16 (Portrait Widescreen)",
+        "megapixels": 1.2,
+        "multiple": 32
+      }
+    },
+    {
+      "id": 262,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        -1881.3240404201156,
+        7492.174388047525
+      ],
+      "size": [
+        230,
+        390
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 439
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 440
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 441
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 442
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 443
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            445,
+            447
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      }
+    },
+    {
+      "id": 263,
+      "type": "ComfyMathExpression",
+      "pos": [
+        -3273.3394640697907,
+        8154.2162884415875
+      ],
+      "size": [
+        360,
+        170
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 38,
+      "mode": 4,
+      "inputs": [
+        {
+          "label": "a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 444
+        },
+        {
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            428
+          ]
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+      ],
+      "widgets_values_named": {
+        "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
+      }
+    },
+    {
+      "id": 264,
+      "type": "PrimitiveFloat",
+      "pos": [
+        -3601.661456032399,
+        8126.302531263653
+      ],
+      "size": [
+        270,
+        90
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [
+            444
+          ]
+        }
+      ],
+      "title": "Float (duration)",
+      "properties": {
+        "Node name for S&R": "PrimitiveFloat",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        15
+      ],
+      "widgets_values_named": {
+        "value": 15
+      }
+    },
+    {
+      "id": 265,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        -1538.930119926425,
+        7699.780467553825
+      ],
+      "size": [
+        230,
+        80
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 61,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 445
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 446
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            450
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      }
+    },
+    {
+      "id": 266,
+      "type": "VAEDecode",
+      "pos": [
+        -1538.930119926425,
+        7559.780467553825
+      ],
+      "size": [
+        230,
+        80
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 62,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 447
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 448
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            449
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      }
+    },
+    {
+      "id": 267,
+      "type": "CreateVideo",
+      "pos": [
+        -1208.9301199264248,
+        7599.780467553824
+      ],
+      "size": [
+        270,
+        174
+      ],
+      "flags": {},
+      "order": 64,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 449
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 450
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            463
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        },
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0"
+      },
+      "widgets_values": [
+        24,
+        8,
+        "sRGB",
+        "none",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": 8,
+        "color_space": "sRGB",
+        "chroma_subsampling": "none",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 268,
+      "type": "LoadImage",
+      "pos": [
+        -4588.179990489858,
+        7294.15874487657
+      ],
+      "size": [
+        373.3363106487959,
+        773.4439411655303
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            451
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "magnific__muncha-img2-img2-munchamuncha-character-analysis-s__73532.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "magnific__muncha-img2-img2-munchamuncha-character-analysis-s__73532.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 270,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -4118.881123874633,
+        7705.922544806486
+      ],
+      "size": [
+        420.44247702861367,
+        84.76887994531171
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 456
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            459
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Minimax\\Muncha\\Muncha_CH_h3_v02_000002750.safetensors",
+        0.95
+      ],
+      "widgets_values_named": {
+        "lora_name": "Minimax\\Muncha\\Muncha_CH_h3_v02_000002750.safetensors",
+        "strength_model": 0.95
+      }
+    },
+    {
+      "id": 271,
+      "type": "PathchSageAttentionKJ",
+      "pos": [
+        -3968.4692618930567,
+        7516.911036830227
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 453
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            456
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PathchSageAttentionKJ",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "auto",
+        false
+      ],
+      "widgets_values_named": {
+        "sage_attention": "auto",
+        "allow_compile": false
+      }
+    },
+    {
+      "id": 272,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -4126.52745189579,
+        7847.703972031482
+      ],
+      "size": [
+        420.44247702861367,
+        84.76887994531171
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 459
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            460,
+            461
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Minimax\\Muncha\\ch_h3_muncha_walk_v03_000002250.safetensors",
+        0.7
+      ],
+      "widgets_values_named": {
+        "lora_name": "Minimax\\Muncha\\ch_h3_muncha_walk_v03_000002250.safetensors",
+        "strength_model": 0.7
+      }
+    },
+    {
+      "id": 273,
+      "type": "SaveVideo",
+      "pos": [
+        -745.729976774747,
+        7185.919097638031
+      ],
+      "size": [
+        1251.8531731727276,
+        2360.965351504546
+      ],
+      "flags": {},
+      "order": 68,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 465
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "video/MiniMax_H3",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/MiniMax_H3",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 274,
+      "type": "easy cleanGpuUsed",
+      "pos": [
+        -968.956388763196,
+        7456.583724867565
+      ],
+      "size": [
+        161.3404296875,
+        26
+      ],
+      "flags": {},
+      "order": 66,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 463
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            465
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "easy cleanGpuUsed",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      }
+    },
+    {
+      "id": 284,
+      "type": "RefBookImage",
+      "pos": [
+        -1092.3693311325865,
+        5863.545678468852
+      ],
+      "size": [
+        316.0066293081177,
+        544
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            495
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RefBookImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "{\"p\":\"p_9rf0hb\",\"e\":\"e_3da6lp\",\"r\":\"r_2ohjp6\",\"path\":[\"Kana\",\"Style\",\"ForOtherCH\",\"2026-07-24_00001_ (1)\"]}"
+      ],
+      "widgets_values_named": {
+        "ref": "{\"p\":\"p_9rf0hb\",\"e\":\"e_3da6lp\",\"r\":\"r_2ohjp6\",\"path\":[\"Kana\",\"Style\",\"ForOtherCH\",\"2026-07-24_00001_ (1)\"]}"
+      }
+    },
+    {
+      "id": 286,
+      "type": "AILab_OpenH3_Regenerate_2K",
+      "pos": [
+        709.563894586514,
+        4747.020927754246
+      ],
+      "size": [
+        390.88308283945685,
+        260.08522143299615
+      ],
+      "flags": {},
+      "order": 63,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 501
+        },
+        {
+          "name": "latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 502
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            497
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            500
+          ]
+        },
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            499
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AILab_OpenH3_Regenerate_2K",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Open-H3-Regenerate-2K (BF16)",
+        1,
+        true,
+        "3",
+        true,
+        false
+      ],
+      "widgets_values_named": {
+        "model_name": "Open-H3-Regenerate-2K (BF16)",
+        "strength": 1,
+        "sharp_curve": true,
+        "steps": "3",
+        "lock_audio": true,
+        "unload_model": false
+      }
+    },
+    {
+      "id": 287,
+      "type": "BasicGuider",
+      "pos": [
+        726.905894904393,
+        5095.7595245181965
+      ],
+      "size": [
+        360,
+        60
+      ],
+      "flags": {},
+      "order": 65,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 497
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 507
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            498
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      }
+    },
+    {
+      "id": 288,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1197.3222410637563,
+        4879.796453158653
+      ],
+      "size": [
+        212.3638671875,
+        106
+      ],
+      "flags": {},
+      "order": 67,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 505
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 498
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 506
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 499
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 500
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            515,
+            516
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      }
+    }
+  ],
+  "links": [
+    [
+      250,
+      120,
+      0,
+      121,
+      1,
+      "VAE"
+    ],
+    [
+      251,
+      119,
+      0,
+      122,
+      1,
+      "VAE"
+    ],
+    [
+      253,
+      129,
+      0,
+      125,
+      0,
+      "NOISE"
+    ],
+    [
+      254,
+      126,
+      0,
+      125,
+      1,
+      "GUIDER"
+    ],
+    [
+      256,
+      124,
+      0,
+      125,
+      3,
+      "SIGMAS"
+    ],
+    [
+      258,
+      122,
+      0,
+      130,
+      0,
+      "IMAGE"
+    ],
+    [
+      259,
+      121,
+      0,
+      130,
+      1,
+      "AUDIO"
+    ],
+    [
+      270,
+      136,
+      0,
+      126,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      271,
+      136,
+      1,
+      125,
+      4,
+      "LATENT"
+    ],
+    [
+      298,
+      123,
+      0,
+      125,
+      2,
+      "SAMPLER"
+    ],
+    [
+      301,
+      127,
+      0,
+      156,
+      0,
+      "MODEL"
+    ],
+    [
+      370,
+      209,
+      0,
+      126,
+      0,
+      "MODEL"
+    ],
+    [
+      371,
+      209,
+      0,
+      124,
+      0,
+      "MODEL"
+    ],
+    [
+      380,
+      217,
+      0,
+      218,
+      0,
+      "STRING"
+    ],
+    [
+      388,
+      221,
+      2,
+      223,
+      0,
+      "STRING"
+    ],
+    [
+      389,
+      221,
+      1,
+      224,
+      0,
+      "STRING"
+    ],
+    [
+      390,
+      221,
+      0,
+      225,
+      0,
+      "STRING"
+    ],
+    [
+      392,
+      229,
+      0,
+      228,
+      0,
+      "STRING"
+    ],
+    [
+      393,
+      225,
+      0,
+      229,
+      0,
+      "STRING"
+    ],
+    [
+      398,
+      218,
+      0,
+      234,
+      0,
+      "STRING"
+    ],
+    [
+      405,
+      220,
+      0,
+      218,
+      1,
+      "STRING"
+    ],
+    [
+      406,
+      236,
+      0,
+      218,
+      2,
+      "STRING"
+    ],
+    [
+      408,
+      237,
+      0,
+      218,
+      3,
+      "STRING"
+    ],
+    [
+      410,
+      235,
+      0,
+      234,
+      1,
+      "STRING"
+    ],
+    [
+      411,
+      230,
+      0,
+      234,
+      2,
+      "STRING"
+    ],
+    [
+      412,
+      238,
+      0,
+      234,
+      3,
+      "STRING"
+    ],
+    [
+      413,
+      234,
+      0,
+      222,
+      0,
+      "STRING"
+    ],
+    [
+      414,
+      234,
+      0,
+      221,
+      0,
+      "STRING"
+    ],
+    [
+      417,
+      130,
+      0,
+      240,
+      0,
+      "VIDEO"
+    ],
+    [
+      424,
+      249,
+      0,
+      248,
+      0,
+      "CLIP"
+    ],
+    [
+      425,
+      250,
+      0,
+      248,
+      1,
+      "VAE"
+    ],
+    [
+      430,
+      247,
+      0,
+      255,
+      1,
+      "MODEL"
+    ],
+    [
+      431,
+      253,
+      0,
+      255,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      432,
+      251,
+      0,
+      256,
+      0,
+      "INT"
+    ],
+    [
+      433,
+      252,
+      0,
+      256,
+      1,
+      "INT"
+    ],
+    [
+      434,
+      253,
+      0,
+      256,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      435,
+      255,
+      0,
+      258,
+      0,
+      "MODEL"
+    ],
+    [
+      437,
+      255,
+      0,
+      259,
+      0,
+      "MODEL"
+    ],
+    [
+      438,
+      248,
+      0,
+      259,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      439,
+      260,
+      0,
+      262,
+      0,
+      "NOISE"
+    ],
+    [
+      440,
+      259,
+      0,
+      262,
+      1,
+      "GUIDER"
+    ],
+    [
+      441,
+      257,
+      0,
+      262,
+      2,
+      "SAMPLER"
+    ],
+    [
+      442,
+      258,
+      0,
+      262,
+      3,
+      "SIGMAS"
+    ],
+    [
+      443,
+      248,
+      1,
+      262,
+      4,
+      "LATENT"
+    ],
+    [
+      445,
+      262,
+      0,
+      265,
+      0,
+      "LATENT"
+    ],
+    [
+      446,
+      254,
+      0,
+      265,
+      1,
+      "VAE"
+    ],
+    [
+      447,
+      262,
+      0,
+      266,
+      0,
+      "LATENT"
+    ],
+    [
+      448,
+      250,
+      0,
+      266,
+      1,
+      "VAE"
+    ],
+    [
+      449,
+      266,
+      0,
+      267,
+      0,
+      "IMAGE"
+    ],
+    [
+      450,
+      265,
+      0,
+      267,
+      1,
+      "AUDIO"
+    ],
+    [
+      451,
+      268,
+      0,
+      248,
+      2,
+      "IMAGE"
+    ],
+    [
+      453,
+      246,
+      0,
+      271,
+      0,
+      "MODEL"
+    ],
+    [
+      456,
+      271,
+      0,
+      270,
+      0,
+      "MODEL"
+    ],
+    [
+      459,
+      270,
+      0,
+      272,
+      0,
+      "MODEL"
+    ],
+    [
+      460,
+      272,
+      0,
+      247,
+      0,
+      "MODEL"
+    ],
+    [
+      461,
+      272,
+      0,
+      255,
+      0,
+      "MODEL"
+    ],
+    [
+      463,
+      267,
+      0,
+      274,
+      0,
+      "VIDEO"
+    ],
+    [
+      386,
+      226,
+      0,
+      221,
+      1,
+      "INT"
+    ],
+    [
+      391,
+      226,
+      0,
+      225,
+      1,
+      "INT"
+    ],
+    [
+      426,
+      261,
+      0,
+      248,
+      4,
+      "INT"
+    ],
+    [
+      427,
+      261,
+      1,
+      248,
+      5,
+      "INT"
+    ],
+    [
+      428,
+      263,
+      1,
+      248,
+      6,
+      "INT"
+    ],
+    [
+      436,
+      256,
+      0,
+      258,
+      1,
+      "INT"
+    ],
+    [
+      497,
+      286,
+      0,
+      287,
+      0,
+      "MODEL"
+    ],
+    [
+      498,
+      287,
+      0,
+      288,
+      1,
+      "GUIDER"
+    ],
+    [
+      499,
+      286,
+      2,
+      288,
+      3,
+      "SIGMAS"
+    ],
+    [
+      500,
+      286,
+      1,
+      288,
+      4,
+      "LATENT"
+    ],
+    [
+      501,
+      127,
+      0,
+      286,
+      0,
+      "MODEL"
+    ],
+    [
+      502,
+      125,
+      0,
+      286,
+      1,
+      "LATENT"
+    ],
+    [
+      505,
+      129,
+      0,
+      288,
+      0,
+      "NOISE"
+    ],
+    [
+      506,
+      123,
+      0,
+      288,
+      2,
+      "SAMPLER"
+    ],
+    [
+      507,
+      136,
+      0,
+      287,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      513,
+      156,
+      0,
+      152,
+      0,
+      "MODEL"
+    ],
+    [
+      514,
+      156,
+      0,
+      209,
+      0,
+      "MODEL"
+    ],
+    [
+      515,
+      288,
+      0,
+      122,
+      0,
+      "LATENT"
+    ],
+    [
+      516,
+      288,
+      0,
+      121,
+      0,
+      "LATENT"
+    ],
+    [
+      261,
+      132,
+      0,
+      131,
+      0,
+      "FLOAT"
+    ],
+    [
+      418,
+      240,
+      0,
+      92,
+      0,
+      "VIDEO"
+    ],
+    [
+      444,
+      264,
+      0,
+      263,
+      0,
+      "FLOAT"
+    ],
+    [
+      465,
+      274,
+      0,
+      273,
+      0,
+      "VIDEO"
+    ],
+    [
+      272,
+      128,
+      0,
+      136,
+      0,
+      "CLIP"
+    ],
+    [
+      273,
+      119,
+      0,
+      136,
+      1,
+      "VAE"
+    ],
+    [
+      274,
+      120,
+      0,
+      136,
+      2,
+      "VAE"
+    ],
+    [
+      495,
+      284,
+      0,
+      136,
+      3,
+      "IMAGE"
+    ],
+    [
+      496,
+      245,
+      0,
+      136,
+      4,
+      "IMAGE"
+    ],
+    [
+      510,
+      229,
+      0,
+      136,
+      11,
+      "STRING"
+    ],
+    [
+      331,
+      115,
+      0,
+      136,
+      12,
+      "INT"
+    ],
+    [
+      332,
+      115,
+      1,
+      136,
+      13,
+      "INT"
+    ],
+    [
+      275,
+      131,
+      1,
+      136,
+      14,
+      "INT"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 12,
+      "title": "Main GenVideo Workflow  (Rf2V)",
+      "bounding": [
+        -1584.0768090719391,
+        4607.332168758006,
+        2114.887843785674,
+        1971.3982219657182
+      ],
+      "color": "#88A",
+      "flags": {}
+    },
+    {
+      "id": 1,
+      "title": "Models",
+      "bounding": [
+        -1527.7425497286424,
+        4906.5519328264845,
+        731.4089240839953,
+        823.5547399662
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Sampling",
+      "bounding": [
+        -266.0103079061711,
+        5075.018175734878,
+        690,
+        670
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Conditioning",
+      "bounding": [
+        -776.0103079061704,
+        5075.018175734878,
+        480,
+        670
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Decoding and create video",
+      "bounding": [
+        613.6939124866769,
+        5328.070703438031,
+        670,
+        670
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "User Inputs",
+      "bounding": [
+        -1506.0103079061707,
+        5775.018175734878,
+        1541.273176191873,
+        622.4711553095531
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 11,
+      "title": "Minimax H3 Prompt (Customization)",
+      "bounding": [
+        -4622.028495457078,
+        4467.679925492742,
+        2934.987166962616,
+        2224.124048304282
+      ],
+      "color": "#A88",
+      "flags": {}
+    },
+    {
+      "id": 9,
+      "title": "LMstudio & System Prompt",
+      "bounding": [
+        -3797.8868258392604,
+        4925.9923440725715,
+        2043.0140039303687,
+        1364.2776027441105
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 10,
+      "title": "Episode Template",
+      "bounding": [
+        -4563.665704879895,
+        4515.390791281331,
+        645.8480023798829,
+        2150.99145093851
+      ],
+      "color": "#A88",
+      "flags": {}
+    },
+    {
+      "id": 19,
+      "title": "Main GenVideo Workflow  (Fl2V)",
+      "bounding": [
+        -4598.179990489858,
+        7203.83472243286,
+        3709.2498705634334,
+        1254.9504141804828
+      ],
+      "color": "#8AA",
+      "flags": {}
+    },
+    {
+      "id": 13,
+      "title": "Conditioning",
+      "bounding": [
+        -3618.930119926427,
+        7249.780467553826,
+        480,
+        800
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 14,
+      "title": "Models",
+      "bounding": [
+        -4175.017075138182,
+        7243.83472243286,
+        548.0549672687173,
+        1204.9504141804828
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 15,
+      "title": "Switch",
+      "bounding": [
+        -3110.72870782552,
+        7256.974819150195,
+        750,
+        800
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 16,
+      "title": "Sampling",
+      "bounding": [
+        -2331.324040420118,
+        7252.174388047526,
+        700,
+        800
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 17,
+      "title": "Decoding and create video",
+      "bounding": [
+        -1598.9301199264246,
+        7249.780467553826,
+        700,
+        800
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 18,
+      "title": "custom LORA",
+      "bounding": [
+        -4136.527451895789,
+        7635.922544806485,
+        450.85768499508276,
+        306.55030717030877
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 20,
+      "title": "Open-H3 Regenerate 2K",
+      "bounding": [
+        633.3499148303143,
+        4613.509559416669,
+        817.416224735076,
+        657.6518104277238
+      ],
+      "color": "#8A8",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.19487171000003028,
+      "offset": [
+        6546.213661722014,
+        -2457.259134681359
+      ]
+    },
+    "frontendVersion": "1.59.15",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "ue_links": [],
+    "links_added_by_ue": []
+  },
+  "extensions": {
+    "seed_widgets": {
+      "129": 0,
+      "221": 3,
+      "225": 4,
+      "229": 1,
+      "260": 0
+    }
+  },
+  "version": 0.4
+}
