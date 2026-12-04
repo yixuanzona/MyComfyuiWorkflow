@@ -41,6 +41,7 @@ LMstudio Analyzes the direction and color tone of the background light, then rel
 
 搭配 LMstudio 分析背景的光源方位與色調，再依此重新打光並合成，讓角色真正融入場景光線，而非只調整色調
 
+---
 ### Ref2V_Minimax_Open-H3 Regenerate 2K
 Generates a low-res draft with MiniMax H3, then uses Open-H3 Regenerate 2K to upscale in latent space and redraw fine detail into 2K video, instead of simply enlarging it
 先用 MiniMax H3 生成低解析度草稿，再以 Open-H3 Regenerate 2K 在 latent 內放大並重繪細節，輸出 2K 影片，而非單純放大
